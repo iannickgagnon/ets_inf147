@@ -1,8 +1,8 @@
-# Installer l'environnement C : VS Code, compilateur, débogueur et Memory Inspector
+# Configuration de l'environnement
 
-Ce guide explique comment installer tout ce qu'il faut pour **écrire**, **compiler**, **déboguer** un programme C et **voir la mémoire** avec l'extension Memory Inspector.
+Ce guide explique comment installer tout ce qu'il faut pour écrire, compiler, déboguer un programme C et inspecter le contenu de la mémoire avec l'extension Memory Inspector.
 
-Il couvre **Windows**, **macOS** et **Linux**. Suivez seulement les sections qui concernent votre système.
+Il couvre Windows, macOS et Linux.
 
 ## Table des matières
 
@@ -28,9 +28,9 @@ flowchart LR
     C -->|"Memory Inspector"| D["Octets en mémoire<br/>78 56 34 12 ..."]
 ```
 
-- Le **compilateur** transforme votre code en programme.
-- Le **débogueur** lance le programme et peut l'arrêter sur une ligne.
-- **Memory Inspector** lit la mémoire du programme **pendant qu'il est en pause**.
+- **Compilateur**: Transforme votre code en programme.
+- **Débogueur**: Lance le programme et peut l'arrêter sur une ligne.
+- **Memory Inspector**: Lit la mémoire du programme pendant qu'il est en pause.
 
 Ce que vous allez installer selon votre système :
 
@@ -42,6 +42,8 @@ Ce que vous allez installer selon votre système :
 | Extensions | C/C++, Memory Inspector, CDT GDB | C/C++, Memory Inspector | C/C++, Memory Inspector, CDT GDB |
 
 ---
+<br>
+GCC et Clang sont deux compilateurs distincts : ils lisent du C ou du C++, vérifient le code et produisent un programme exécutable. GCC fait partie du projet GNU ([lien])https://www.gnu.org/)); Clang est le compilateur du projet LLVM ([lien](https://llvm.org/)). Ils prennent largement en charge les mêmes langages et options, mais peuvent différer dans leurs extensions (ex: fonctions imbriquées), leurs messages d’erreur et certains détails de compilation.
 
 ## Étape 1 : installer VS Code
 
