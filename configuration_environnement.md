@@ -42,8 +42,8 @@ Ce que vous allez installer selon votre système :
 | Extensions | C/C++, Memory Inspector, CDT GDB | C/C++, Memory Inspector | C/C++, Memory Inspector, CDT GDB |
 
 ---
-<br>
-GCC et Clang sont deux compilateurs distincts : ils lisent du C ou du C++, vérifient le code et produisent un programme exécutable. GCC fait partie du projet GNU ([lien])https://www.gnu.org/)); Clang est le compilateur du projet LLVM ([lien](https://llvm.org/)). Ils prennent largement en charge les mêmes langages et options, mais peuvent différer dans leurs extensions (ex: fonctions imbriquées), leurs messages d’erreur et certains détails de compilation.
+
+GCC et Clang sont deux compilateurs distincts : ils lisent du C ou du C++, vérifient le code et produisent un programme exécutable. GCC fait partie du projet GNU ([lien](https://www.gnu.org)); Clang est le compilateur du projet LLVM ([lien](https://llvm.org)). Ils prennent largement en charge les mêmes langages et options, mais peuvent différer dans leurs extensions (ex: fonctions imbriquées), leurs messages d’erreur et certains détails de compilation.
 
 ## Étape 1 : installer VS Code
 
