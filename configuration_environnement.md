@@ -93,7 +93,7 @@ sudo dnf install ./code-*.rpm
 
 ### Windows (avec MSYS2)
 
-Sur Windows, on installe `gcc` et `gdb` avec **MSYS2**.
+Sur Windows, on installe `gcc` et `gdb` avec **MSYS2** qui est un environnement qui fournit un terminal de type Unix. Ce dernier contient des outils de développement et un **gestionnaire de paquets** qui permet d'installer un compilateur comme GCC. Après l'installation, vous verrez plusieurs versions telles que MINGW64, CLANG64, CLANGARM64 et **UCRT64** qui est celle que l'on utilise.
 
 1. Allez sur <https://www.msys2.org/> et téléchargez l'installateur.
 2. Lancez-le et gardez le dossier proposé : `C:\msys64`.
