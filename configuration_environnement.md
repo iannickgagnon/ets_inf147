@@ -9,20 +9,20 @@ Il couvre Windows, macOS et Linux.
 - [Configuration de l'environnement](#configuration-de-lenvironnement)
   - [Table des matières](#table-des-matières)
   - [Vue d'ensemble](#vue-densemble)
-  - [Étape 1 : installer VS Code](#étape-1--installer-vs-code)
+  - [Étape 1 : Installer VS Code](#étape-1--installer-vs-code)
     - [Windows](#windows)
     - [macOS](#macos)
     - [Linux](#linux)
-  - [Étape 2 : installer le compilateur et le débogueur](#étape-2--installer-le-compilateur-et-le-débogueur)
+  - [Étape 2 : Installer le compilateur et le débogueur](#étape-2--installer-le-compilateur-et-le-débogueur)
     - [Windows (avec MSYS2)](#windows-avec-msys2)
     - [macOS (avec les outils Xcode)](#macos-avec-les-outils-xcode)
     - [Linux](#linux-1)
     - [Vérifier l'installation](#vérifier-linstallation)
-  - [Étape 3 : installer les extensions VS Code](#étape-3--installer-les-extensions-vs-code)
-  - [Étape 4 : configurer le projet](#étape-4--configurer-le-projet)
+  - [Étape 3 : Installer les extensions VS Code](#étape-3--installer-les-extensions-vs-code)
+  - [Étape 4 : Configurer le projet](#étape-4--configurer-le-projet)
     - [Que veulent dire les options de compilation ?](#que-veulent-dire-les-options-de-compilation-)
-  - [Étape 5 : tester avec un petit programme](#étape-5--tester-avec-un-petit-programme)
-  - [Étape 6 : utiliser Memory Inspector](#étape-6--utiliser-memory-inspector)
+  - [Étape 5 : Tester avec un petit programme](#étape-5--tester-avec-un-petit-programme)
+  - [Étape 6 : Utiliser Memory Inspector](#étape-6--utiliser-memory-inspector)
     - [Ouvrir Memory Inspector](#ouvrir-memory-inspector)
     - [Lire une variable](#lire-une-variable)
     - [Pourquoi `78 56 34 12` et pas `12 34 56 78` ?](#pourquoi-78-56-34-12-et-pas-12-34-56-78-)
@@ -59,7 +59,7 @@ Ce que vous allez installer selon votre système :
 
 GCC et Clang sont deux compilateurs distincts : ils lisent du C ou du C++, vérifient le code et produisent un programme exécutable. GCC fait partie du projet GNU ([lien](https://www.gnu.org)); Clang est le compilateur du projet LLVM ([lien](https://llvm.org)). Ils prennent largement en charge les mêmes langages et options, mais peuvent différer dans leurs extensions (ex: fonctions imbriquées), leurs messages d’erreur et certains détails de compilation.
 
-## Étape 1 : installer VS Code
+## Étape 1 : Installer VS Code
 
 VS Code est l'éditeur où vous écrivez votre code.
 
@@ -103,7 +103,7 @@ sudo dnf install ./code-*.rpm
 
 ---
 
-## Étape 2 : installer le compilateur et le débogueur
+## Étape 2 : Installer le compilateur et le débogueur
 
 ### Windows (avec MSYS2)
 
@@ -189,7 +189,7 @@ Chaque commande doit afficher un numéro de version. Si vous voyez « commande i
 
 ---
 
-## Étape 3 : installer les extensions VS Code
+## Étape 3 : Installer les extensions VS Code
 
 Les extensions ajoutent des fonctions à VS Code.
 
@@ -221,7 +221,7 @@ code --install-extension eclipse-cdt.cdt-gdb-vscode
 
 ---
 
-## Étape 4 : configurer le projet
+## Étape 4 : Configurer le projet
 
 1. Créez un dossier pour votre projet, par exemple `inf147_demo`.
 2. Dans VS Code : **Fichier → Ouvrir le dossier…** et choisissez ce dossier.
@@ -423,7 +423,7 @@ flowchart TD
 
 ---
 
-## Étape 5 : tester avec un petit programme
+## Étape 5 : Tester avec un petit programme
 
 1. Créez le fichier `main.c` dans votre dossier :
 
@@ -457,7 +457,7 @@ flowchart TD
 
 ---
 
-## Étape 6 : utiliser Memory Inspector
+## Étape 6 : Utiliser Memory Inspector
 
 > [!IMPORTANT]
 > Memory Inspector fonctionne **seulement quand le programme est en pause** sur un point d'arrêt.
