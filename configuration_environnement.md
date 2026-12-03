@@ -6,14 +6,28 @@ Il couvre Windows, macOS et Linux.
 
 ## Table des matières
 
-1. [Vue d'ensemble](#vue-densemble)
-2. [Étape 1 : installer VS Code](#étape-1--installer-vs-code)
-3. [Étape 2 : installer le compilateur et le débogueur](#étape-2--installer-le-compilateur-et-le-débogueur)
-4. [Étape 3 : installer les extensions VS Code](#étape-3--installer-les-extensions-vs-code)
-5. [Étape 4 : configurer le projet](#étape-4--configurer-le-projet)
-6. [Étape 5 : tester avec un petit programme](#étape-5--tester-avec-un-petit-programme)
-7. [Étape 6 : utiliser Memory Inspector](#étape-6--utiliser-memory-inspector)
-8. [Dépannage](#dépannage)
+- [Configuration de l'environnement](#configuration-de-lenvironnement)
+  - [Table des matières](#table-des-matières)
+  - [Vue d'ensemble](#vue-densemble)
+  - [Étape 1 : installer VS Code](#étape-1--installer-vs-code)
+    - [Windows](#windows)
+    - [macOS](#macos)
+    - [Linux](#linux)
+  - [Étape 2 : installer le compilateur et le débogueur](#étape-2--installer-le-compilateur-et-le-débogueur)
+    - [Windows (avec MSYS2)](#windows-avec-msys2)
+    - [macOS (avec les outils Xcode)](#macos-avec-les-outils-xcode)
+    - [Linux](#linux-1)
+    - [Vérifier l'installation](#vérifier-linstallation)
+  - [Étape 3 : installer les extensions VS Code](#étape-3--installer-les-extensions-vs-code)
+  - [Étape 4 : configurer le projet](#étape-4--configurer-le-projet)
+    - [Que veulent dire les options de compilation ?](#que-veulent-dire-les-options-de-compilation-)
+  - [Étape 5 : tester avec un petit programme](#étape-5--tester-avec-un-petit-programme)
+  - [Étape 6 : utiliser Memory Inspector](#étape-6--utiliser-memory-inspector)
+    - [Ouvrir Memory Inspector](#ouvrir-memory-inspector)
+    - [Lire une variable](#lire-une-variable)
+    - [Pourquoi `78 56 34 12` et pas `12 34 56 78` ?](#pourquoi-78-56-34-12-et-pas-12-34-56-78-)
+    - [Regrouper les octets](#regrouper-les-octets)
+  - [Dépannage](#dépannage)
 
 ---
 
@@ -137,7 +151,7 @@ Sur Mac, Apple fournit `clang` (compilateur) et `lldb` (débogueur).
 3. Une fenêtre s'ouvre. Cliquez sur **Installer** et attendez la fin.
 
 > [!NOTE]
-> Sur Mac, on n'utilise pas `gdb`. Il ne fonctionne pas sur les Mac avec puce Apple (M1, M2, M3, M4…). On utilise `lldb` à la place. Cela change un petit détail dans Memory Inspector (voir l'[étape 6](#étape-6--utiliser-memory-inspector)).
+> Sur Mac, on n'utilise pas `gdb`. Il ne fonctionne pas sur les Mac avec puce Apple de la série M. On utilise `lldb` à la place. Cela change un petit détail dans Memory Inspector (voir l'[étape 6](#étape-6--utiliser-memory-inspector)).
 
 ### Linux
 
@@ -192,15 +206,18 @@ Les extensions ajoutent des fonctions à VS Code.
 Vous pouvez aussi les installer dans un terminal :
 
 ```bash
+# Windows, Linux et macOS
 code --install-extension ms-vscode.cpptools
 code --install-extension eclipse-cdt.memory-inspector
-code --install-extension eclipse-cdt.cdt-gdb-vscode   # pas sur macOS
+
+# Windows et Linux seulement
+code --install-extension eclipse-cdt.cdt-gdb-vscode 
 ```
 
-4. Rechargez VS Code : palette de commandes (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) → **Developer: Reload Window**.
+4. Rechargez VS Code : Ouvrez la palette de commandes (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) et cliquez sur **Developer: Reload Window**.
 
 > [!TIP]
-> Pourquoi l'extension **CDT GDB** ? Avec elle, on peut taper directement `&number` dans Memory Inspector. Avec le débogueur de l'extension C/C++ seul, il faut copier l'adresse à la main (ex. `0x5ffeac`).
+> Pourquoi l'extension **CDT GDB** ? Avec elle, on peut taper directement `&number` dans Memory Inspector. Avec le débogueur de l'extension C/C++ seul, il faut copier l'adresse à la main (ex. `0x5ffeac`) comme sur macOS.
 
 ---
 
@@ -208,25 +225,24 @@ code --install-extension eclipse-cdt.cdt-gdb-vscode   # pas sur macOS
 
 1. Créez un dossier pour votre projet, par exemple `inf147_demo`.
 2. Dans VS Code : **Fichier → Ouvrir le dossier…** et choisissez ce dossier.
-3. Dans ce dossier, créez un sous-dossier nommé **`.vscode`** (avec le point au début).
+3. Dans ce dossier, créez un sous-dossier nommé **`.vscode`** (avec le point au début). Le point au début sert à cacher le dossier dans certains espaces de travail et est utilisé par convention.
 4. Dans `.vscode`, créez les deux fichiers de votre système : `tasks.json` et `launch.json`.
 
 ```mermaid
 flowchart TD
     P["inf147_demo/"] --> V[".vscode/"]
     P --> M["main.c"]
-    V --> T["tasks.json<br/>comment compiler"]
-    V --> L["launch.json<br/>comment déboguer"]
+    V --> T["tasks.json"]
+    V --> L["launch.json"]
 ```
 
 - `tasks.json` dit à VS Code **comment compiler**.
 - `launch.json` dit à VS Code **comment lancer le débogueur**.
 
-> [!IMPORTANT]
-> Ces fichiers compilent **le fichier `.c` ouvert à l'écran**. Avant d'appuyer sur <kbd>F5</kbd>, cliquez dans l'onglet de `main.c` pour qu'il soit actif.
+
 
 <details>
-<summary><strong>🪟 Windows</strong> : <code>tasks.json</code> et <code>launch.json</code></summary>
+<summary><strong>Cliquez ici pour les configurations Windows</strong></summary>
 
 **`.vscode/tasks.json`**
 
@@ -292,7 +308,7 @@ flowchart TD
 </details>
 
 <details>
-<summary><strong>🍎 macOS</strong> : <code>tasks.json</code> et <code>launch.json</code></summary>
+<summary><strong>Cliquez ici pour les configurations macOS</strong></summary>
 
 **`.vscode/tasks.json`**
 
@@ -339,7 +355,7 @@ flowchart TD
 </details>
 
 <details>
-<summary><strong>🐧 Linux</strong> : <code>tasks.json</code> et <code>launch.json</code></summary>
+<summary><strong>Cliquez ici pour les configurations Linux</strong></summary>
 
 **`.vscode/tasks.json`**
 
@@ -400,10 +416,10 @@ flowchart TD
 | Option | Explication simple |
 |---|---|
 | `-std=c17` | Utilise la version C17 du langage. |
-| `-Wall -Wextra` | Affiche plus d'avertissements pour trouver les erreurs. |
+| `-Wall`<br> `-Wextra` | Affiche plus d'avertissements pour trouver les erreurs. Les options qui commencent par `W` servent à activer ou désactiver des avertissements lors de la compilation du code. Le `W` signifie <em>warning</em>. |
 | `-g` | Ajoute les informations pour le débogueur. **Obligatoire** pour déboguer. |
-| `-O0` | Pas d'optimisation : les variables restent visibles dans le débogueur. |
-| `-o` | Nom du programme créé. |
+| `-O0` | Pas d'optimisation : les variables restent visibles dans le débogueur. Le `O` signifie <em>optimize</em>. |
+| `-o` | Nom du programme créé. Le `o` signifie <em>output</em>. |
 
 ---
 
@@ -473,13 +489,10 @@ Ce qu'il faut écrire dans **Address** dépend du débogueur :
 ```mermaid
 flowchart TD
     Q{"Quel débogueur ?"} -->|"GDB + CDT<br/>(Windows, Linux)"| A["Tapez directement<br/>#amp;number"]
-    Q -->|"C/C++ Microsoft<br/>(macOS, ou cppdbg)"| B["1. Ajoutez #amp;number dans Watch"]
+    Q -->|"C/C++ Microsoft<br/>(macOS, ou cppdbg)"| B["1. Ajoutez #amp;number dans la fenêtre Watch"]
     B --> C["2. Copiez l'adresse affichée<br/>ex. 0x5ffeac"]
     C --> D["3. Collez 0x5ffeac<br/>dans Address"]
 ```
-
-> [!TIP]
-> Avec le débogueur C/C++ de Microsoft, `&number` affiche « **No available options** ». Ce n'est pas une panne : ce débogueur veut une adresse en chiffres. Ajoutez `&number` dans le panneau **Watch** (Espion), copiez l'adresse (ex. `0x5ffeac`) et collez-la dans **Address**.
 
 > [!NOTE]
 > L'adresse change à chaque lancement du programme. Récupérez-la de nouveau après chaque <kbd>F5</kbd>.
@@ -510,7 +523,7 @@ flowchart LR
 ```
 
 > [!NOTE]
-> Si **Length** est plus grand que la taille de la variable, Memory Inspector affiche aussi les octets **qui suivent**. Ils appartiennent à d'autres variables ou à du remplissage (*padding*). Un `uint32_t` fait 4 octets : mettez `Length = 4` pour ne voir que lui.
+> Dans les options (⚙️) de Memory Inspector, si le paramètre **Length** est plus grand que la taille de la variable, Memory Inspector affiche aussi les octets **qui suivent**. Ils appartiennent à d'autres variables ou à du remplissage (*padding*). Un `uint32_t` fait 4 octets : mettez `Length = 4` pour ne voir que lui.
 
 ### Regrouper les octets
 
@@ -518,7 +531,7 @@ Cliquez sur l'icône ⚙️ dans l'onglet **Memory** pour ouvrir les options d'a
 
 | Option | Explication simple |
 |---|---|
-| **Bytes per MAU** | MAU = *Minimum Addressable Unit*, la plus petite case qui a une adresse. Sur un PC, c'est **1 octet**. Laissez `1`. |
+| **Bytes per MAU** | MAU = *Minimum Addressable Unit*, la plus petite case qui a une adresse. Sur un PC, c'est **1 octet**. Conservez cette valeur.|
 | **MAUs per group** | Nombre d'octets affichés ensemble. |
 | **Endianness** | Ordre des octets **dans un groupe**. |
 
