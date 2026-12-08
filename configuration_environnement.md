@@ -1,8 +1,6 @@
 # Configuration de l'environnement
 
-Ce guide explique comment installer tout ce qu'il faut pour écrire, compiler, déboguer un programme C et inspecter le contenu de la mémoire avec l'extension Memory Inspector.
-
-Il couvre Windows, macOS et Linux.
+Ce guide explique comment installer tout ce qu'il faut pour écrire, compiler, déboguer un programme C et inspecter le contenu de la mémoire avec l'extension Memory Inspector. Il couvre Windows, macOS et Linux.
 
 ## Table des matières
 
