@@ -27,12 +27,12 @@ flowchart LR
 
 Chaque étape lit le fichier produit par l'étape précédente :
 
-| Étape | Option | Entrée | Sortie | Lisible ? |
-|---|---|---|---|:---:|
-| Préprocesseur | `-E` | `main.c` | `main.i` | ✅ |
-| Compilateur | `-S` | `main.i` | `main.s` | ✅ |
-| Assembleur | `-c` | `main.s` | `main.o` | ❌ |
-| Éditeur de liens | *(aucune)* | `main.o` + `calcul.o` | `main.exe` / `main` | ❌ |
+| Étape | Option | Mnémonique | Entrée | Sortie | Lisible ? |
+|---|---|---|---|---|:---:|
+| Préprocesseur | `-E` | **e**xpand | `main.c` | `main.i` | ✅ |
+| Compilateur | `-S` | a**s**semble | `main.i` | `main.s` | ✅ |
+| Assembleur | `-c` | **c**ompile | `main.s` | `main.o` | ❌ |
+| Éditeur de liens | *(aucune)* | - | `main.o` + `calcul.o` | `main.exe` / `main` | ❌ |
 
 > [!NOTE]
 > `gcc` n'est pas un seul programme. C'est un **chef d'orchestre** qui appelle d'autres outils dans le bon ordre. Les options `-E`, `-S` et `-c` lui disent simplement **où s'arrêter**.
