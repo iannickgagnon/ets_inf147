@@ -5,6 +5,9 @@ Quand vous appuyez sur <kbd>F5</kbd> dans VS Code, le compilateur ( transforme v
 > [!NOTE]
 > En **génie électrique**, vous serez amené(e)s à développer des logiciels qui font le lien entre le monde numérique et le monde physique, que ce soit pour acquérir des données provenant de capteurs, contrôler des actionneurs ou piloter des circuits électroniques. Cette proximité avec le matériel, parfois surnommée « près du métal », exige de bien comprendre comment votre code se traduit en instructions machine et comment celles-ci exploitent les ressources du processeur. Dans ces contextes, il est utile de comprendre comment votre code se traduit en instructions machine, comment celles-ci exploitent les ressources matérielles et quelles sont leurs répercussions sur le temps d'exécution et l'utilisation de la mémoire.
 
+> [!IMPORTANT]
+> Ce guide suppose que le compilateur est déjà installé.
+
 ## Vue d'ensemble
 
 Voici le chemin que suit votre code, du fichier `.c` jusqu'au programme :
