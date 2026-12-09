@@ -1,33 +1,9 @@
 # La chaîne de compilation
 
-Quand vous appuyez sur <kbd>F5</kbd> dans VS Code, `gcc` transforme votre fichier `.c` en programme en une seule commande. En réalité, il enchaîne **quatre étapes**. Ce guide vous fait refaire chaque étape à la main, dans un terminal, pour voir ce qu'elle produit.
+Quand vous appuyez sur <kbd>F5</kbd> dans VS Code, le compilateur ( transforme votre fichier `.c` en exécutable en une seule commande. Il s'agit d'une abstraction volontaire qui, bien qu'elle simplifie le travail du programmeur, se fait souvent au détriment de sa compréhension du processus sous-jacent. Ce dernier comporte quatre étapes faisant intervenir plusieurs outils, dont le compilateur n'est que l'un d'entre eux. Ce guide vous propose d'explorer chacune de ces étapes de manière pratique.
 
-Il couvre Windows, macOS et Linux.
-
-> [!IMPORTANT]
-> Ce guide suppose que le compilateur est déjà installé. Si ce n'est pas le cas, suivez d'abord l'[étape 2 de la configuration de l'environnement](configuration_environnement.md#étape-2--installer-le-compilateur-et-le-débogueur).
-
-## Table des matières
-
-- [La chaîne de compilation](#la-chaîne-de-compilation)
-  - [Table des matières](#table-des-matières)
-  - [Vue d'ensemble](#vue-densemble)
-  - [Étape 1 : Préparer les fichiers](#étape-1--préparer-les-fichiers)
-    - [Ouvrir un terminal](#ouvrir-un-terminal)
-  - [Étape 2 : Lancer le préprocesseur](#étape-2--lancer-le-préprocesseur)
-    - [Ce qui a changé](#ce-qui-a-changé)
-  - [Étape 3 : Compiler en assembleur](#étape-3--compiler-en-assembleur)
-    - [Lire le fichier `main.s`](#lire-le-fichier-mains)
-  - [Étape 4 : Assembler en code objet](#étape-4--assembler-en-code-objet)
-    - [Lire les symboles avec `nm`](#lire-les-symboles-avec-nm)
-    - [Compiler `calcul.c`](#compiler-calculc)
-  - [Étape 5 : Faire l'édition de liens](#étape-5--faire-lédition-de-liens)
-    - [D'où vient `printf` ?](#doù-vient-printf-)
-  - [Étape 6 : Tout faire en une seule commande](#étape-6--tout-faire-en-une-seule-commande)
-  - [Résumé](#résumé)
-  - [Dépannage](#dépannage)
-
----
+> [!NOTE]
+> En **génie électrique**, vous serez amené(e)s à développer des logiciels qui font le lien entre le monde numérique et le monde physique, que ce soit pour acquérir des données provenant de capteurs, contrôler des actionneurs ou piloter des circuits électroniques. Cette proximité avec le matériel, parfois surnommée « près du métal », exige de bien comprendre comment votre code se traduit en instructions machine et comment celles-ci exploitent les ressources du processeur. Dans ces contextes, il est utile de comprendre comment votre code se traduit en instructions machine, comment celles-ci exploitent les ressources matérielles et quelles sont leurs répercussions sur le temps d'exécution et l'utilisation de la mémoire.
 
 ## Vue d'ensemble
 
