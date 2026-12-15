@@ -90,25 +90,17 @@ Sur Windows, on installe `gcc` et `gdb` avec **MSYS2** qui est un environnement 
    ```bash
    pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gdb
    ```
-
-   Appuyez sur <kbd>Entrée</kbd> pour accepter, puis sur <kbd>Y</kbd> pour confirmer.
-
 5. Ajoutez le dossier des outils au **PATH** de Windows. Le PATH est la liste des dossiers où Windows cherche les programmes.
-   1. Dans le menu Démarrer, cherchez **Modifier les variables d'environnement pour votre compte**.
-   2. Sélectionnez la variable **Path**, puis cliquez sur **Modifier**.
-   3. Cliquez sur **Nouveau** et ajoutez :
-
-      ```text
-      C:\msys64\ucrt64\bin
-      ```
-
-   4. Utilisez **Monter** pour placer cette ligne **tout en haut** de la liste.
-   5. Cliquez sur **OK** dans toutes les fenêtres.
+   * Dans le menu Démarrer, cherchez **Modifier les variables d'environnement pour votre compte**.
+   * Sélectionnez la variable `Path`, puis cliquez sur `Modifier`.
+     * Cliquez sur `Nouveau` et ajoutez le chemin suivant : `C:\msys64\ucrt64\bin`.
+   * Utilisez `Monter` pour placer cette ligne en haut de la liste.
+   * Cliquez sur `OK`.
 
 6. **Fermez et rouvrez** VS Code et vos terminaux pour que le changement soit pris en compte.
 
 > [!WARNING]
-> Si un autre compilateur est déjà installé (Strawberry Perl, Code::Blocks, un ancien MinGW…), il peut entrer en conflit avec MSYS2. Le symptôme : la compilation échoue sans message, avec seulement `exit code 1`. La solution : placer `C:\msys64\ucrt64\bin` **au-dessus** des autres dans le PATH.
+> Si un autre compilateur est déjà installé (Strawberry Perl, Code::Blocks, etc.), il peut entrer en conflit avec MSYS2. Le symptôme : la compilation échoue sans message, avec seulement `exit code 1`. La solution : placer `C:\msys64\ucrt64\bin` **au-dessus** des autres dans le PATH.
 
 ### macOS (avec les outils Xcode)
 
@@ -151,15 +143,12 @@ sudo pacman -S gcc gdb
 
 ### Vérifier l'installation
 
-Ouvrez un **nouveau** terminal et tapez :
+Ouvrez un nouveau terminal et tapez :
 
-| Système | Commandes |
-|---|---|
-| Windows / Linux | `gcc --version` puis `gdb --version` |
-| macOS | `clang --version` puis `lldb --version` |
-
-Chaque commande doit afficher un numéro de version. Si vous voyez « commande introuvable », revoyez l'étape du PATH (Windows) ou relancez l'installation.
-
+| Windows et Linux | macOS |           
+|---|---|                              
+| `gcc --version` | `clang --version` |Chaque commande doit afficher un numéro de version. Si vous voyez « commande introuvable », revoyez l'étape du PATH (Windows) ou relancez l'installation.
+| `gdb --version` | `lldb --version` | 
 ---
 
 ## Étape 3 : Installer les extensions VS Code
