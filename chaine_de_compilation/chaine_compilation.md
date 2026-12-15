@@ -1,12 +1,27 @@
 # La chaîne de compilation
 
-Quand vous appuyez sur <kbd>F5</kbd> dans VS Code, le compilateur ( transforme votre fichier `.c` en exécutable en une seule commande. Il s'agit d'une abstraction volontaire qui, bien qu'elle simplifie le travail du programmeur, se fait souvent au détriment de sa compréhension du processus sous-jacent. Ce dernier comporte quatre étapes faisant intervenir plusieurs outils, dont le compilateur n'est que l'un d'entre eux. Ce guide vous propose d'explorer chacune de ces étapes de manière pratique.
+Lorsque vous appuyez sur <kbd>F5</kbd> dans VS Code, votre fichier source (.c) est automatiquement transformé en un fichier exécutable, puis exécuté. Cette automatisation simplifie le travail du programmeur en lui évitant d'effectuer manuellement plusieurs opérations.
+
+Cependant, elle masque aussi une partie importante du fonctionnement des outils de programmation. En réalité, la transformation d'un fichier source en un fichier exécutable se déroule en quatre étapes distinctes, faisant intervenir plusieurs outils, dont le compilateur n'est que l'un d'entre eux.
+
+Dans ce guide, vous découvrirez chacune de ces étapes en les réalisant manuellement. **L'objectif est de comprendre ce qui se passe en arrière-plan lorsque VS Code construit votre programme.**
 
 > [!NOTE]
-> En **génie électrique**, vous serez amené(e)s à développer des logiciels qui font le lien entre le monde numérique et le monde physique, que ce soit pour acquérir des données provenant de capteurs, contrôler des actionneurs ou piloter des circuits électroniques. Cette proximité avec le matériel, parfois surnommée « près du métal », exige de bien comprendre comment votre code se traduit en instructions machine et comment celles-ci exploitent les ressources du processeur. Dans ces contextes, il est utile de comprendre comment votre code se traduit en instructions machine, comment celles-ci exploitent les ressources matérielles et quelles sont leurs répercussions sur le temps d'exécution et l'utilisation de la mémoire.
+> En génie électrique, vous serez amené(e)s à développer des logiciels qui interagissent avec le monde physique, par exemple pour lire les données d'un capteur de température, contrôler la vitesse d'un moteur ou piloter un circuit électronique.
+>
+> Dans ce type d'application, on travaille souvent très près du matériel, d'où l'expression « près du métal » (_close to the metal_). Il est donc important de comprendre comment votre code est traduit en instructions que le processeur peut exécuter et comment ces instructions utilisent les ressources matérielles à leur disposition.
+>
+> Cette compréhension vous permettra notamment de mieux évaluer les conséquences de vos choix de programmation sur le temps d'exécution de vos programmes et leur utilisation de la mémoire, deux aspects particulièrement importants lorsque les ressources matérielles sont limitées.
 
 > [!IMPORTANT]
-> Ce guide suppose que le compilateur est déjà installé.
+> Ce guide suppose que vous avez déjà installé un compilateur et un débogueur. Pour vérifier leur installation, ouvrez un terminal et exécutez, une à la fois, les commandes correspondant à votre système d'exploitation :
+>
+> | Windows et Linux | macOS |
+> |---|---|
+> | `gcc --version` | `clang --version` |
+> | `gdb --version` | `lldb --version` |
+>
+> Si les outils sont correctement installés et accessibles depuis le terminal, ces commandes afficheront leur numéro de version. **Dans le cas contraire, consultez le guide d'installation prévu à cet effet avant de poursuivre.**
 
 ## Vue d'ensemble
 
