@@ -2,31 +2,6 @@
 
 Ce guide explique comment installer tout ce qu'il faut pour écrire, compiler, déboguer un programme C et inspecter le contenu de la mémoire avec l'extension Memory Inspector. Il couvre Windows, macOS et Linux.
 
-## Table des matières
-
-- [Configuration de l'environnement](#configuration-de-lenvironnement)
-  - [Table des matières](#table-des-matières)
-  - [Vue d'ensemble](#vue-densemble)
-  - [Étape 1 : Installer VS Code](#étape-1--installer-vs-code)
-    - [Windows](#windows)
-    - [macOS](#macos)
-    - [Linux](#linux)
-  - [Étape 2 : Installer le compilateur et le débogueur](#étape-2--installer-le-compilateur-et-le-débogueur)
-    - [Windows (avec MSYS2)](#windows-avec-msys2)
-    - [macOS (avec les outils Xcode)](#macos-avec-les-outils-xcode)
-    - [Linux](#linux-1)
-    - [Vérifier l'installation](#vérifier-linstallation)
-  - [Étape 3 : Installer les extensions VS Code](#étape-3--installer-les-extensions-vs-code)
-  - [Étape 4 : Configurer le projet](#étape-4--configurer-le-projet)
-    - [Que veulent dire les options de compilation ?](#que-veulent-dire-les-options-de-compilation-)
-  - [Étape 5 : Tester avec un petit programme](#étape-5--tester-avec-un-petit-programme)
-  - [Étape 6 : Utiliser Memory Inspector](#étape-6--utiliser-memory-inspector)
-    - [Ouvrir Memory Inspector](#ouvrir-memory-inspector)
-    - [Lire une variable](#lire-une-variable)
-    - [Pourquoi `78 56 34 12` et pas `12 34 56 78` ?](#pourquoi-78-56-34-12-et-pas-12-34-56-78-)
-    - [Regrouper les octets](#regrouper-les-octets)
-  - [Dépannage](#dépannage)
-
 ---
 
 ## Vue d'ensemble
