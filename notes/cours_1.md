@@ -3,13 +3,50 @@
 **Table des matières**
 
 - [1. Variables et mémoire](#variables)
+  - [1.1 Nom, valeur, type et adresse](#11-nom-valeur-type-et-adresse)
+  - [1.2 Déclaration, initialisation et affectation](#12-déclaration-initialisation-et-affectation)
+  - [1.3 Lecture d'une variable non initialisée](#13-lecture-dune-variable-non-initialisée)
 - [2. Types et représentation](#types)
-- [3. Expressions et conversions](#expressions) 
+  - [2.1 Qu'est-ce qu'un type ?](#21-quest-ce-quun-type-)
+  - [2.2 Classification](#22-classification)
+  - [2.3 Types arithmétiques](#23-types-arithmétiques)
+    - [2.3.1 Types entiers](#231-types-entiers)
+    - [2.3.2 Suffixes des constantes entières](#232-suffixes-des-constantes-entières)
+    - [2.3.3 Type caractère](#233-type-caractère)
+    - [2.3.4 Séquences d'échappement](#234-séquences-déchappement)
+    - [2.3.5 Type booléen](#235-type-booléen)
+    - [2.3.6 Types à virgule flottante](#236-types-à-virgule-flottante)
+      - [2.3.6.1 Suffixes des constantes à virgule flottante](#2361-suffixes-des-constantes-à-virgule-flottante)
+      - [2.3.6.2 Erreurs de représentation](#2362-erreurs-de-représentation)
+  - [2.4 Comment choisir un type ?](#24-comment-choisir-un-type-)
+  - [2.5 Représentation des types en mémoire](#25-représentation-des-types-en-mémoire)
+    - [2.5.1 Taille des types](#251-taille-des-types)
+- [3. Expressions et conversions](#expressions)
+  - [3.1 Comment déterminer le résultat d’une expression ?](#31-comment-déterminer-le-résultat-dune-expression)
+  - [3.2 À quel moment une conversion intervient-elle ?](#32-à-quel-moment-une-conversion-intervient-elle)
+  - [3.3 Pourquoi le type de destination ne protège-t-il pas du dépassement ?](#33-pourquoi-le-type-de-destination-ne-protège-t-il-pas-du-dépassement)
+  - [3.4 Pour aller plus loin — Petits entiers et mélanges de signes](#34-pour-aller-plus-loin--petits-entiers-et-mélanges-de-signes)
 - [4. Affichage et valeurs de retour](#affichage)
 - [5. Constantes et prétraitement](#constantes)
 - [6. Fonctions et modules](#fonctions)
+  - [6.1 Le contrat d’une fonction](#61-le-contrat-dune-fonction)
+  - [6.2 Exemple complet en trois fichiers](#62-exemple-complet-en-trois-fichiers)
+  - [6.3 Que se passe-t-il à l’appel ?](#63-que-se-passe-t-il-à-lappel)
 - [7. Compilation et diagnostic](#compilation)
-- [8. Exercices](#exercices) et [corrigé](#corrige)
+  - [7.1 Du texte à l’exécutable](#71-du-texte-à-lexécutable)
+  - [7.2 Que contient chaque fichier intermédiaire ?](#72-que-contient-chaque-fichier-intermédiaire)
+  - [7.3 Où chercher lorsqu’un programme échoue ?](#73-où-chercher-lorsquun-programme-échoue)
+  - [7.4 Comment lire un arrêt dans le débogueur ?](#74-comment-lire-un-arrêt-dans-le-débogueur)
+- [8. Exercices de compréhension](#exercices)
+  - [8.1 Lire la mémoire](#81-lire-la-mémoire)
+  - [8.2 Retrouver la fraction perdue](#82-retrouver-la-fraction-perdue)
+  - [8.3 Choisir des données de test](#83-choisir-des-données-de-test)
+  - [8.4 Prévoir un dépassement](#84-prévoir-un-dépassement)
+  - [8.5 Distinguer substitution et calcul](#85-distinguer-substitution-et-calcul)
+  - [8.6 Raisonner sur un appel](#86-raisonner-sur-un-appel)
+  - [8.7 Localiser une erreur de construction](#87-localiser-une-erreur-de-construction)
+  - [8.8 Concevoir une fonction moyenne](#88-concevoir-une-fonction-moyenne)
+- [Corrigé raisonné](#corrige)
 
 <a id="variables"></a>
 
@@ -92,6 +129,8 @@ Exemple de résultat possible :
 
 Ce résultat n'est pas garanti et peut varier d'une exécution à l'autre. En toute rigueur, le comportement indéfini de la première lecture peut compromettre le déroulement de l'ensemble du programme, y compris le second affichage (c.-à-d. `-4`).
 
+<a id="types"></a>
+
 ## 2. Types et représentation
 
 ### 2.1 Qu'est-ce qu'un type ?
@@ -139,7 +178,7 @@ Nous nous intéressons pour l'instant aux types arithmétiques. Les autres types
 
 ### 2.3 Types arithmétiques
 
-#### Types entiers
+#### 2.3.1 Types entiers
 
 Les types entiers permettent de représenter des nombres sans partie fractionnaire. Les types dits **signés** (*signed*) permettent de représenter des valeurs négatives, positives ou nulles :
 
@@ -168,7 +207,7 @@ Ces types sont signés par défaut, c'est-à-dire qu'ils permettent de représen
 > [!TIP]
 > Envisagez l'emploi d'un type non signé lorsque la grandeur représentée ne peut jamais être négative par définition (p. ex. une distance ou une durée en temps).
 
-#### Suffixes des constantes entières
+#### 2.3.2 Suffixes des constantes entières
 
 Le suffixe `LL` dans `4200000000LL` indique que la constante entière est de type `long long`. Le langage C permet d'ajouter différents suffixes aux constantes entières pour préciser leur type :
 
@@ -205,7 +244,7 @@ Exemple de résultat possible :
 
 Dans le premier cas, le dépassement de capacité survient avant l'affectation du résultat à `resultat_1`. Le comportement est donc indéfini. Dans le second cas, le suffixe `LL` permet d'effectuer la multiplication avec le type `long long`, dont l'intervalle de valeurs représentables est suffisant.
 
-#### Type caractère
+#### 2.3.3 Type caractère
 
 Le type `char` est généralement employé pour représenter un caractère : une lettre, un chiffre, un symbole ou un caractère de contrôle.
 
@@ -273,7 +312,7 @@ Dans les deux cas, on exploite le fait que les codes ASCII des lettres minuscule
 > [!ERROR]
 > Ne confondez pas les guillemets simples (`'A'`), qui délimitent une constante caractère, et les guillemets doubles (`"A"`), qui délimitent une **chaîne de caractères**. Nous couvrirons ces dernières ultérieurement.
 
-#### Séquences d'échappement
+#### 2.3.4 Séquences d'échappement
 
 Certains caractères ne possèdent pas de symbole visible, comme un saut de ligne (`\n`) ou une tabulation (`\t`). D'autres possèdent une signification particulière dans le langage C, comme les guillemets simples.
 
@@ -314,7 +353,7 @@ Nous utilisions déjà la séquence `\n` dans nos exemples précédents pour eff
 > [!WARNING]
 > Ne confondez pas le caractère nul `'\0'`, dont le code numérique est 0, et le caractère `'0'`, dont le code ASCII est 48.
 
-#### Type booléen
+#### 2.3.5 Type booléen
 
 Un booléen représente l'une de deux valeurs logiques : vrai (`true`) ou faux (`false`).
 
@@ -328,7 +367,7 @@ bool moteur_actif = true;
 bool circuit_ouvert = false;
 ```
 
-#### Types à virgule flottante
+#### 2.3.6 Types à virgule flottante
 
 Les types à virgule flottante (*floating-point types*) permettent de représenter des nombres pouvant comporter une partie fractionnaire. Ils sont notamment utilisés pour représenter des grandeurs physiques telles que la tension, la température, la vitesse ou la résistance électrique.
 
@@ -354,7 +393,7 @@ long double distance_m = 123456.789L;
 > [!ERROR]
 > En C, le séparateur décimal est le point (`.`), et non la virgule (`,`).
 
-##### Suffixes des constantes à virgule flottante
+##### 2.3.6.1 Suffixes des constantes à virgule flottante
 
 Comme pour les constantes entières, il est possible de préciser le type d'une constante à virgule flottante à l'aide d'un suffixe.
 
@@ -364,7 +403,7 @@ Comme pour les constantes entières, il est possible de préciser le type d'une 
 | `F` | `float` | `3.14F` |
 | `L` | `long double` | `3.14L` |
 
-##### Erreurs de représentation
+##### 2.3.6.2 Erreurs de représentation
 
 Contrairement aux types entiers, les types à virgule flottante ne permettent pas de représenter exactement toutes les valeurs comprises dans leur intervalle.
 
@@ -419,7 +458,7 @@ Certains problèmes imposent toutefois des contraintes supplémentaires, notamme
 
 ### 2.5 Représentation des types en mémoire
 
-#### Taille des types
+#### 2.5.1 Taille des types
 
 Un objet occupe un espace mémoire dont la taille dépend de son type et de l'implémentation du langage C.
 
@@ -450,6 +489,8 @@ Sur les plateformes utilisées dans le cours, ces deux expressions produisent le
 4
 4
 ```
+
+<a id="expressions"></a>
 
 ## 3. Expressions et conversions
 
@@ -712,11 +753,11 @@ Un point d’arrêt interrompt généralement le programme **avant** l’exécut
 
 Pour chaque exercice, écrivez une prédiction et justifiez-la avant de consulter le corrigé. Les exemples supposent des octets de huit bits et des `int` de 32 bits en complément à deux.
 
-### A. Lire la mémoire
+### 8.1 Lire la mémoire
 
 Un octet contient `11110110`. Calculez sa valeur si on l’interprète comme un `unsigned char`, puis comme un `signed char`. Quelle information manque si l’on connaît uniquement les bits ?
 
-### B. Retrouver la fraction perdue
+### 8.2 Retrouver la fraction perdue
 
 Déterminez les valeurs de `a`, `b` et `c`. Pour chaque ligne, donnez le type de l’opération de division.
 
@@ -726,15 +767,15 @@ double b = (double)((5 + 8) / 2);
 double c = (5 + 8) / 2.0;
 ```
 
-### C. Choisir des données de test
+### 8.3 Choisir des données de test
 
 Un capteur renvoie une lecture de 0 à 1 023 pour une tension comprise entre 0 et 5 V. Un programme utilise `double volts = lecture / 1023 * 5.0;` avec une lecture de type `int`. Proposez trois lectures qui permettent de vérifier les deux bornes et de révéler l’erreur. Corrigez le calcul.
 
-### D. Prévoir un dépassement
+### 8.4 Prévoir un dépassement
 
 Le carré de 46 341 tient-il dans un `int` de 32 bits ? Proposez une expression sûre pour calculer ce carré et le format de sortie correspondant.
 
-### E. Distinguer substitution et calcul
+### 8.5 Distinguer substitution et calcul
 
 ```c
 #define PAS 1 + 2
@@ -743,7 +784,7 @@ int distance = 4 * PAS;
 
 Quelle valeur obtient-on ? Donnez deux corrections, une avec une macro et l’autre avec une variable qualifiée `const`.
 
-### F. Raisonner sur un appel
+### 8.6 Raisonner sur un appel
 
 Avec la fonction `carre` de la section 6, que valent `x` et `y` après les lignes suivantes ? Expliquez chaque conversion.
 
@@ -752,11 +793,11 @@ double x = -3.8;
 double y = carre(x);
 ```
 
-### G. Localiser une erreur de construction
+### 8.7 Localiser une erreur de construction
 
 Le fichier `main.c` inclut `calcul.h`. La commande `gcc -c main.c -o main.o` réussit. La commande `gcc main.o -o programme` échoue en mentionnant `carre`. Pourquoi la première commande a-t-elle réussi ? Donnez les commandes manquantes pour obtenir l’exécutable.
 
-### H. Concevoir une fonction moyenne
+### 8.8 Concevoir une fonction moyenne
 
 Écrivez une fonction `double moyenne(int a, int b)` qui donne 6,5 pour 5 et 8. Elle doit également fonctionner pour deux arguments égaux à `INT_MAX` sur les postes du cours. Expliquez pourquoi remplacer uniquement `2` par `2.0` peut être insuffisant.
 
@@ -766,26 +807,26 @@ Le fichier `main.c` inclut `calcul.h`. La commande `gcc -c main.c -o main.o` ré
 
 ## Corrigé raisonné
 
-**A.** La somme des poids donne 128 + 64 + 32 + 16 + 4 + 2 = **246**. En complément à deux, le poids de gauche devient −128. On obtient **−10**, soit 246 − 256. Il faut connaître le type et la convention de représentation.
+**8.1** La somme des poids donne 128 + 64 + 32 + 16 + 4 + 2 = **246**. En complément à deux, le poids de gauche devient −128. On obtient **−10**, soit 246 − 256. Il faut connaître le type et la convention de représentation.
 
-**B.** `a` et `b` valent **6,0**. Dans les deux expressions, la division a le type `int`. La conversion explicite de `b` arrive après la division. Pour `c`, le diviseur a le type `double`. La division produit **6,5**.
+**8.2** `a` et `b` valent **6,0**. Dans les deux expressions, la division a le type `int`. La conversion explicite de `b` arrive après la division. Pour `c`, le diviseur a le type `double`. La division produit **6,5**.
 
-**C.** Les lectures 0 et 1 023 donnent bien 0 et 5 V, même avec la formule fautive. À 512, le quotient entier donne zéro. Le calcul corrigé `5.0 * lecture / 1023` donne environ **2,5024 V**. Un test au milieu de l’intervalle distingue les deux formules.
+**8.3** Les lectures 0 et 1 023 donnent bien 0 et 5 V, même avec la formule fautive. À 512, le quotient entier donne zéro. Le calcul corrigé `5.0 * lecture / 1023` donne environ **2,5024 V**. Un test au milieu de l’intervalle distingue les deux formules.
 
-**D.** 46 341² = **2 147 488 281**, soit 4 634 de plus que `INT_MAX`. Écrivez `long long r = 46341LL * 46341;` puis `printf("%lld\n", r);`. Le suffixe `LL` élargit le calcul avant la multiplication.
+**8.4** 46 341² = **2 147 488 281**, soit 4 634 de plus que `INT_MAX`. Écrivez `long long r = 46341LL * 46341;` puis `printf("%lld\n", r);`. Le suffixe `LL` élargit le calcul avant la multiplication.
 
-**E.** `4 * 1 + 2` vaut **6**. Avec `#define PAS (1 + 2)`, on obtient 12. L’autre solution consiste à déclarer `const int pas = 1 + 2;` puis à écrire `int distance = 4 * pas;`.
+**8.5** `4 * 1 + 2` vaut **6**. Avec `#define PAS (1 + 2)`, on obtient 12. L’autre solution consiste à déclarer `const int pas = 1 + 2;` puis à écrire `int distance = 4 * pas;`.
 
-**F.** `x` conserve sa valeur initiale, approximativement −3,8. Le paramètre entier reçoit −3 par troncature vers zéro. La fonction retourne l’entier 9, que l’initialisation de `y` convertit en **9,0**.
+**8.6** `x` conserve sa valeur initiale, approximativement −3,8. Le paramètre entier reçoit −3 par troncature vers zéro. La fonction retourne l’entier 9, que l’initialisation de `y` convertit en **9,0**.
 
-**G.** Le prototype suffit pour compiler l’appel. Il reste à produire le fichier objet contenant la définition, puis à l’inclure dans la liaison.
+**8.7** Le prototype suffit pour compiler l’appel. Il reste à produire le fichier objet contenant la définition, puis à l’inclure dans la liaison.
 
 ```bash
 gcc -std=c17 -c calcul.c -o calcul.o
 gcc main.o calcul.o -o programme
 ```
 
-**H.** Dans `(a + b) / 2.0`, l’addition de deux `int` peut déborder avant la division. Convertir un opérande avant l’addition suffit ici.
+**8.8** Dans `(a + b) / 2.0`, l’addition de deux `int` peut déborder avant la division. Convertir un opérande avant l’addition suffit ici.
 
 ```c
 double moyenne(int a, int b)
