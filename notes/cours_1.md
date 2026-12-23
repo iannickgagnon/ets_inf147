@@ -86,6 +86,24 @@ Une **déclaration** introduit un nom et précise son type. Une **définition** 
 
 Dans l'exemple précédent, la variable `temp_celsius` est **déclarée** de type entier (`int`) et **initialisée** à `-4`. Son identificateur indique qu'elle représente une température exprimée en degrés Celsius.
 
+En C, chaque déclaration et chaque instruction se termine par un **point-virgule** (`;`) :
+
+```c
+int temp_celsius = -4;   // Déclaration avec initialisation
+temp_celsius = 12;       // Affectation
+```
+
+Le **point-virgule** est nécessaire parce que le compilateur **ignore les espaces et les retours à la ligne** : pour lui, le code est une suite continue de symboles. La fin d'une ligne ne marque donc pas la fin d'une instruction. C'est le point-virgule qui joue ce rôle de **terminateur**. Par conséquent, une instruction peut s'étendre sur plusieurs lignes, et plusieurs instructions peuvent tenir sur une seule ligne (ce qui est toutefois **à éviter**) :
+
+```c
+int distance_m =
+    150;                  // Une seule instruction sur deux lignes
+int a = 1; int b = 2;     // Deux instructions sur une ligne
+```
+
+> [!ERROR]
+> Lorsqu'un point-virgule manque, le compilateur ne s'en aperçoit souvent qu'en lisant le symbole suivant. L'erreur est alors signalée **à la ligne suivante**. Pensez à examiner la ligne qui précède celle indiquée dans le message d'erreur.
+
 > [!IMPORTANT]
 > Dans le cadre de ce cours, les règles de nommage suivantes doivent être respectées :
 >
