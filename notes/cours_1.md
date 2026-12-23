@@ -19,6 +19,12 @@
 
 Une **variable** est une région de stockage possédant un **nom** pouvant contenir une **valeur**. Le nom permet de désigner cet objet dans le programme, tandis que le **type** détermine la nature des valeurs qu'il peut représenter. Son **adresse** indique l'emplacement qu'il occupe en mémoire.
 
+De manière générale, nous avons :
+
+```text
+identificateur = valeur;
+```
+
 À titre d'illustration, considérez la déclaration d'une variable nommée `temp_celsius`, de type `int`, initialisée à la valeur `-4` :
 
 ```c
@@ -58,7 +64,7 @@ Une variable locale non initialisée possède une **valeur indéterminée**. L'e
 Le code suivant est syntaxiquement valide, mais la lecture d'une variable non initialisée entraîne un **comportement indéfini** :
 
 ```c
-// Déclaration sans affectation
+// Déclaration sans initialisation
 int temp_celsius;
 printf("%d\n", temp_celsius);
 
@@ -201,17 +207,112 @@ Dans le premier cas, le dépassement de capacité survient avant l'affectation d
 
 #### Type caractère
 
-Le type `char` est généralement employé pour représenter un caractère.
+Le type `char` est généralement employé pour représenter un caractère : une lettre, un chiffre, un symbole ou un caractère de contrôle.
+
+Une constante caractère est délimitée par des guillemets simples.
 
 ```c
 char lettre = 'A';
 char chiffre = '7';
+char symbole = '?';
+char espace = ' ';
 ```
 
-En C, `char` appartient à la catégorie des types entiers.
+En C, `char` appartient à la catégorie des types entiers. Chaque caractère est représenté par un code numérique selon un système d'encodage. Sur les plateformes utilisées dans ce cours, les caractères suivants correspondent aux codes ASCII :
+
+| Caractère | Code ASCII | Caractère | Code ASCII | Caractère | Code ASCII |
+|---|---:|---|---:|---|---:|
+| `'0'` à `'9'` | 48 à 57 | `'A'` à `'Z'` | 65 à 90 | `'a'` à `'z'` | 97 à 122 |
+| `'\0'` | 0 | `'!'` | 33 | `'+'` | 43 |
+| `'\t'` | 9 | `'"'` | 34 | `'-'` | 45 |
+| `'\n'` | 10 | `'#'` | 35 | `'.'` | 46 |
+| `'\r'` | 13 | `'$'` | 36 | `'/'` | 47 |
+| `' '` | 32 | `'%'` | 37 | `':'` | 58 |
+| `'\\'` | 92 | `'&'` | 38 | `';'` | 59 |
+| `'_'` | 95 | `'\''` | 39 | `'?'` | 63 |
+| `'~'` | 126 | `'*'` | 42 | `'@'` | 64 |
+
+Il est donc possible d'afficher un caractère ou son code numérique :
+
+```c
+char lettre = 'A';
+
+printf("%c\n", lettre); // Affichage du caractère
+printf("%d\n", lettre); // Affichage du code numérique
+```
+
+Résultat :
+
+```text
+A
+65
+```
+
+Puisque les constantes caractères sont de type entier, il est possible d'effectuer des opérations arithmétiques sur celles-ci :
+
+```c
+printf("%c\n", 'A' + 32); 
+printf("%c\n", 'B' + ' ');
+```
+
+Résultat :
+
+```text
+a
+b
+```
+
+Dans les deux cas, on exploite le fait que les codes ASCII des lettres minuscules sont supérieurs de 32 (c.-à-d. `'A'` = 65 et `'a'` = `'A'` + 32 = 97) à ceux des lettres majuscules. Le caractère espace (`' '`) possède lui-même le code ASCII 32 : '`a'` = `'A'` + `' '` = 65 + 32 = 97.
+
+> [!WARNING]
+> Ces exemples illustrent la nature entière des caractères. En pratique, on privilégiera les fonctions `tolower` et `toupper` de la bibliothèque standard (`<ctype.h>`) pour convertir des caractères en minuscules ou en majuscules.
+
+> [!WARNING]
+> Ne confondez pas le caractère `'7'` et l'entier `7`. Le caractère `'7'` possède le code numérique `55` dans l'encodage ASCII.
 
 > [!ERROR]
-> Ne confondez pas les guillemets simples (`'A'`), qui délimitent une constante caractère, et les guillemets doubles (`"A"`), qui délimitent une chaîne de caractères, même lorsque celle-ci ne contient qu'un seul caractère.
+> Ne confondez pas les guillemets simples (`'A'`), qui délimitent une constante caractère, et les guillemets doubles (`"A"`), qui délimitent une **chaîne de caractères**. Nous couvrirons ces dernières ultérieurement.
+
+#### Séquences d'échappement
+
+Certains caractères ne possèdent pas de symbole visible, comme un saut de ligne (`\n`) ou une tabulation (`\t`). D'autres possèdent une signification particulière dans le langage C, comme les guillemets simples.
+
+Les **séquences d'échappement** (*escape sequences*) permettent de représenter ces caractères. Elles commencent par une barre oblique inverse (`\`).
+
+| Séquence | Description |
+|---|---|
+| `'\n'` | Saut de ligne |
+| `'\t'` | Tabulation horizontale |
+| `'\r'` | Retour chariot |
+| `'\0'` | Caractère nul (_null byte_) |
+| `'\\'` | Barre oblique inverse |
+| `'\''` | Guillemet simple |
+| `'\"'` | Guillemet double |
+
+Les séquences d'échappement peuvent également être utilisées dans les chaînes de caractères :
+
+```c
+printf("Bonjour\nMonde\n");
+printf("A\tB\tC\n");
+printf("C:\\Documents\\INF147\n");
+```
+
+Résultat :
+
+```text
+Bonjour
+Monde
+A       B       C
+C:\Documents\INF147
+```
+
+Nous utilisions déjà la séquence `\n` dans nos exemples précédents pour effectuer un saut de ligne après chaque affichage.
+
+> [!NOTE]
+> Bien qu'une séquence d'échappement soit écrite à l'aide de plusieurs caractères dans le code source, elle représente un seul caractère. Autrement dit, `\n` correspond 'a un caractère plutôt que deux.
+
+> [!WARNING]
+> Ne confondez pas le caractère nul `'\0'`, dont le code numérique est 0, et le caractère `'0'`, dont le code ASCII est 48.
 
 #### Type booléen
 
@@ -220,6 +321,7 @@ Un booléen représente l'une de deux valeurs logiques : vrai (`true`) ou faux (
 En C17, on utilise généralement les définitions fournies par `<stdbool.h>`.
 
 ```c
+// Inclusion de l'en-tête stdbool.h qui définit bool, true et false
 #include <stdbool.h>
 
 bool moteur_actif = true;
@@ -228,20 +330,75 @@ bool circuit_ouvert = false;
 
 #### Types à virgule flottante
 
-Les types à virgule flottante permettent de représenter des nombres comportant une partie fractionnaire.
+Les types à virgule flottante (*floating-point types*) permettent de représenter des nombres pouvant comporter une partie fractionnaire. Ils sont notamment utilisés pour représenter des grandeurs physiques telles que la tension, la température, la vitesse ou la résistance électrique.
 
-| Type | Description |
-|---|---|
-| `float` | Simple précision |
-| `double` | Double précision |
-| `long double` | Précision au moins égale à celle de `double` |
+Le langage C propose trois types à virgule flottante :
+
+| Type | Description | Chiffres significatifs usuels | Valeur maximale usuelle |
+|---|---|---:|---:|
+| `float` | Simple précision | Environ 7 | 3,4 × 10³⁸ |
+| `double` | Double précision | Environ 15 à 16 | 1,8 × 10³⁰⁸ |
+| `long double` | Précision étendue ou double | Dépend de l'implémentation | Dépend de l'implémentation |
+
+Ces types se distinguent par deux propriétés :
+
+- **Précision** : le nombre de chiffres significatifs qu'ils permettent de représenter.
+- **Étendue** : l'intervalle des valeurs qu'ils permettent de représenter.
 
 ```c
-float tension_v = 3.3f;
+float tension_v = 3.3F;
 double resistance_ohm = 47.52;
+long double distance_m = 123456.789L;
 ```
 
-Ces types se distinguent notamment par leur précision et l'étendue des valeurs qu'ils peuvent représenter.
+> [!ERROR]
+> En C, le séparateur décimal est le point (`.`), et non la virgule (`,`).
+
+##### Suffixes des constantes à virgule flottante
+
+Comme pour les constantes entières, il est possible de préciser le type d'une constante à virgule flottante à l'aide d'un suffixe.
+
+| Suffixe | Type | Exemple |
+|---|---|---|
+| Aucun | `double` | `3.14` |
+| `F` | `float` | `3.14F` |
+| `L` | `long double` | `3.14L` |
+
+##### Erreurs de représentation
+
+Contrairement aux types entiers, les types à virgule flottante ne permettent pas de représenter exactement toutes les valeurs comprises dans leur intervalle.
+
+Par exemple, le nombre décimal `0.1` ne peut pas être représenté exactement à l'aide d'un nombre fini de chiffres binaires. La valeur enregistrée en mémoire est donc une approximation.
+
+```c
+float a = 0.1F;
+double b = 0.1;
+
+printf("%.17f\n", a);
+printf("%.17f\n", b);
+```
+
+Résultat sur les plateformes utilisées dans ce cours :
+
+```text
+0.10000000149011612
+0.10000000000000001
+```
+
+On constate que le type `double` offre une approximation plus précise que le type `float`.
+
+La représentation des nombres à virgule flottante repose généralement sur la norme [IEEE 754](https://standards.ieee.org/ieee/754/6210/), qui définit notamment les formats simple précision (`binary32`) et double précision (`binary64`).
+
+L'outil interactif [IEEE-754 Floating Point Converter](https://www.h-schmidt.net/FloatConverter/IEEE754.html) permet de visualiser :
+
+- La représentation binaire d'un nombre en simple précision.
+- La valeur réellement représentée.
+- L'erreur de représentation.
+
+Nous reviendrons sur ces notions dans la section consacrée à la représentation interne des données.
+
+> [!TIP]
+> Privilégiez le type `double` pour les calculs numériques, à moins que des contraintes de mémoire, de performance ou de compatibilité matérielle ne justifient l'emploi d'un autre type.
 
 ### 2.4 Comment choisir un type ?
 
