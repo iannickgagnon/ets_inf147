@@ -19,7 +19,7 @@
 
 Une **variable** est une région de stockage possédant un **nom** pouvant contenir une **valeur**. Le nom permet de désigner cet objet dans le programme, tandis que le **type** détermine la nature des valeurs qu'il peut représenter. Son **adresse** indique l'emplacement qu'il occupe en mémoire.
 
-À titre d'illustration, considérons la déclaration d'une variable nommée `temp_celsius`, de type `int`, initialisée à la valeur `-4` :
+À titre d'illustration, considérez la déclaration d'une variable nommée `temp_celsius`, de type `int`, initialisée à la valeur `-4` :
 
 ```c
 int temp_celsius = -4;
@@ -68,6 +68,8 @@ printf("%d\n", temp_celsius);
 ```
 
 Dans cet exemple, la fonction `printf` affiche la valeur de son deuxième argument, `temp_celsius`, sous la forme d'un entier décimal (`%d`). Nous reviendrons sur cette fonction ultérieurement.
+
+Aussi, les caractères `//` introduisent un **commentaire** qui s'étend jusqu'à la fin de la ligne. Les commentaires sont ignorés par le compilateur et servent à documenter le code sans en modifier le comportement.
 
 Exemple de résultat possible :
 
