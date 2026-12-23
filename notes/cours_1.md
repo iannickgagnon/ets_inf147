@@ -15,11 +15,11 @@
 
 ## 1. Variables et mémoire
 
-### Nom, valeur, type et adresse
+### 1.1 Nom, valeur, type et adresse
 
-Une **variable** est un **objet** auquel on associe un **nom**. En C, un objet est une région de stockage pouvant contenir une **valeur**. Le nom permet de désigner cet objet dans le programme, tandis que le **type** détermine la nature des valeurs qu'il peut représenter. Son **adresse** indique l'emplacement qu'il occupe en mémoire.
+Une **variable** est une région de stockage possédant un **nom** pouvant contenir une **valeur**. Le nom permet de désigner cet objet dans le programme, tandis que le **type** détermine la nature des valeurs qu'il peut représenter. Son **adresse** indique l'emplacement qu'il occupe en mémoire.
 
-Pour illustrer ces différentes notions, considérons la déclaration d'une variable nommée `temp_celsius`, de type `int`, initialisée à la valeur `-4` :
+À titre d'illustration, considérons la déclaration d'une variable nommée `temp_celsius`, de type `int`, initialisée à la valeur `-4` :
 
 ```c
 int temp_celsius = -4;
@@ -32,20 +32,20 @@ int temp_celsius = -4;
 | Valeur | `-4` | Le contenu de la variable. |
 | Adresse | `&temp_celsius` | L’emplacement de l’objet. |
 
-### Déclaration, initialisation et affectation
+### 1.2 Déclaration, initialisation et affectation
 
 Une **déclaration** introduit un nom et précise son type. Une **définition** réserve un espace de stockage. Une **initialisation** donne à l'objet sa valeur initiale, tandis qu'une **affectation** modifie sa valeur.
 
 Dans l'exemple précédent, la variable `temp_celsius` est **déclarée** de type entier (`int`) et **initialisée** à `-4`. Son identificateur indique qu'elle représente une température exprimée en degrés Celsius.
 
-> [!NOTE]
+> [!IMPORTANT]
 > Dans le cadre de ce cours, les règles de nommage suivantes doivent être respectées :
 >
 > - Les noms de variables sont **descriptifs**.
 > - Les noms de variables sont écrits en **snake_case** : lettres minuscules et mots séparés par des traits de soulignement (`_`).
 > - Lorsqu'une variable représente une grandeur physique, son unité est indiquée en **suffixe** (p. ex. `temp_celsius`, `distance_m`, `vitesse_ms`).
 
-### Lecture d'une variable non initialisée
+### 1.3 Lecture d'une variable non initialisée
 
 En C, une variable peut être déclarée sans être initialisée :
 
@@ -76,122 +76,199 @@ Exemple de résultat possible :
 -4
 ```
 
+> [!IMPORTANT]
+> Toute variable doit, dans la mesure du possible, être initialisée dès sa déclaration à une valeur cohérente avec ce qu'elle représente. Dans tous les cas, une valeur doit lui avoir été donnée avant sa première lecture.
+
+> [!ERROR]
+> Dans tous les cas, une variable doit avoir été initialisée avant sa première lecture.
+
 Ce résultat n'est pas garanti et peut varier d'une exécution à l'autre. En toute rigueur, le comportement indéfini de la première lecture peut compromettre le déroulement de l'ensemble du programme, y compris le second affichage (c.-à-d. `-4`).
-
-### Portée et durée de vie (TODO: À déplacer dans le cours sur les fonctions)
-
-La **portée** concerne la visibilité de l'identificateur dans le code, tandis que la **durée de vie** concerne l'existence de l'objet en mémoire pendant l'exécution.
-
-#### Notion de portée
-
-La portée d'une variable locale s'étend de sa déclaration jusqu'à la fin du bloc dans lequel elle est déclarée. Un bloc est délimité par des accolades (`{ }`) et peut lui-même contenir d'autres blocs.
-
-```c
-int a = 10;
-
-{
-    int b = 20;
-    printf("%d\n", a); // Valide
-    printf("%d\n", b); // Valide
-}
-
-printf("%d\n", a); // Valide
-printf("%d\n", b); // Invalide
-```
-
-La variable `a` est accessible depuis le bloc interne, mais la variable `b` n'est pas accessible depuis le bloc externe.
-
-#### Notion de durée de vie
-
-Une variable locale ordinaire possède une durée de stockage dite **automatique**. Son existence est liée à l'exécution du bloc auquel elle appartient. Lorsque l'exécution quitte ce bloc, l'objet cesse d'exister et l'espace mémoire qu'il occupait peut être réutilisé.
-
-Chaque appel de fonction crée donc de nouveaux objets pour ses variables locales ordinaires.
-
-```c
-void exemple(void)
-{
-    int compteur = 0;
-    compteur = compteur + 1;
-    printf("%d\n", compteur);
-}
-
-int main(void)
-{
-    exemple();
-    exemple();
-    return 0;
-}
-```
-
-Résultat :
-
-```text
-1
-1
-```
-
-La variable `compteur` ne conserve pas sa valeur entre les deux appels. Le second appel crée un nouvel objet, qui est à son tour initialisé à `0`.
-
-Cela ne signifie pas que les deux objets occupent nécessairement des adresses différentes. Un même emplacement mémoire peut être réutilisé par plusieurs objets dont les durées de vie ne se chevauchent pas.
-
-> [!NOTE]
-> La portée répond à la question **« où peut-on employer ce nom dans le code ? »**, tandis que la durée de vie répond à la question **« quand cet objet existe-t-il en mémoire ? »**.
-
-<a id="types"></a>
 
 ## 2. Types et représentation
 
-### 2.1 Comment choisir un type ?
+### 2.1 Qu'est-ce qu'un type ?
 
-Commencez par préciser ce que représente la donnée, les valeurs extrêmes possibles et les calculs prévus. Un capteur peut fournir une lecture entière de 0 à 4 095 et une tension de 0 à 3,3 V. Les deux nombres décrivent la même mesure à des étapes différentes.
+Un **type** détermine :
 
-| Besoin | Déclaration possible | Justification |
+- La nature des valeurs qu'un objet peut représenter.
+- Les opérations qui peuvent être effectuées sur ces valeurs.
+- La représentation de ces valeurs en mémoire.
+
+Par exemple, les deux variables suivantes représentent une température, mais utilisent des types différents :
+
+```c
+int temp_celsius_int = -4;
+double temp_celsius_dbl = -4.25;
+```
+
+La première représente un nombre entier, tandis que la seconde peut représenter un nombre comportant une partie fractionnaire.
+
+### 2.2 Classification
+
+Le C distingue plusieurs catégories de types. Voici une classification simplifiée des principales catégories :
+
+```mermaid
+flowchart TD
+    A["Types arithmétiques"] --> B["Types entiers"]
+    A --> C["Types à virgule flottante"]
+
+    B --> D["Entiers signés"]
+    B --> E["Entiers non signés"]
+    B --> F["Caractères"]
+    B --> G["Booléens"]
+
+    D --> H["short<br/>int<br/>long<br/>long long"]
+    E --> I["unsigned short<br/>unsigned int<br/>unsigned long<br/>unsigned long long"]
+    F --> J["char"]
+    G --> K["bool"]
+
+    C --> L["float"]
+    C --> M["double"]
+    C --> N["long double"]
+```
+
+Nous nous intéressons pour l'instant aux types arithmétiques. Les autres types seront abordés ultérieurement.
+
+### 2.3 Types arithmétiques
+
+#### Types entiers
+
+Les types entiers permettent de représenter des nombres sans partie fractionnaire. Les types dits **signés** (*signed*) permettent de représenter des valeurs négatives, positives ou nulles :
+
+| Type | Description | Intervalle sous Windows | Intervalle minimal garanti par C17 |
+|---|---|---:|---:|
+| `short` | Entier court | [−32 768, 32 767] | [−32 767, 32 767] |
+| `int` | Entier | [−2 147 483 648, 2 147 483 647] | [−32 767, 32 767] |
+| `long` | Entier long | [−2 147 483 648, 2 147 483 647] | [−2 147 483 647, 2 147 483 647] |
+| `long long` | Entier long long | [−9 223 372 036 854 775 808, 9 223 372 036 854 775 807] | [−9 223 372 036 854 775 807, 9 223 372 036 854 775 807] |
+
+Les intervalles présentés correspondent à l'environnement Windows utilisé dans ce cours. Sous macOS et Linux 64 bits, le type `long` possède généralement le même intervalle que `long long`, soit de −9 223 372 036 854 775 808 à 9 223 372 036 854 775 807.
+
+La norme C17 impose des intervalles minimaux de valeurs représentables, mais laisse à chaque implémentation la possibilité d'offrir des intervalles plus étendus. Les limites propres à chaque implémentation sont définies dans l'en-tête `<limits.h>`.
+
+La norme garantit également que la taille en mémoire des types `short`, `int`, `long` et `long long` est croissante au sens large. Ainsi, un `long` peut occuper autant de mémoire qu'un `int`, mais jamais moins.
+
+Ces types sont signés par défaut, c'est-à-dire qu'ils permettent de représenter des valeurs négatives et positives. Voici le tableau équivalent pour les valeurs limitées aux positifs ou **non signées** :
+
+| Type | Description | Intervalle sous Windows | Intervalle minimal garanti par C17 |
+|---|---|---:|---:|
+| `unsigned short` | Entier court non signé | [0, 65 535] | [0, 65 535] |
+| `unsigned int` | Entier non signé | [0, 4 294 967 295] | [0, 65 535] |
+| `unsigned long` | Entier long non signé | [0, 4 294 967 295] | [0, 4 294 967 295] |
+| `unsigned long long` | Entier long long non signé | [0, 18 446 744 073 709 551 615] | [0, 18 446 744 073 709 551 615] |
+
+> [!TIP]
+> Envisagez l'emploi d'un type non signé lorsque la grandeur représentée ne peut jamais être négative par définition (p. ex. une distance ou une durée en temps).
+
+#### Suffixes des constantes entières
+
+Le suffixe `LL` dans `4200000000LL` indique que la constante entière est de type `long long`. Le langage C permet d'ajouter différents suffixes aux constantes entières pour préciser leur type :
+
+| Suffixe | Type | Exemple |
 |---|---|---|
-| Température entière, parfois négative | `int degres = -4;` | Un entier signé accepte des valeurs négatives. |
-| Nombre d’impulsions | `unsigned int impulsions = 12u;` | Le compteur possède une plage non négative. Il faut prévoir ce qui arrive à sa limite. |
-| Tension calculée | `double tension = 1.65;` | Le calcul conserve une partie fractionnaire. |
-| Nombreuses mesures de précision modérée | `float mesure = 1.65f;` | Un `float` occupe généralement moins de mémoire qu’un `double`. |
-| Symbole d’unité | `char unite = 'V';` | Un seul caractère du jeu de base suffit. |
-| État d’un interrupteur | `bool ferme = true;` | Le nom et le type expriment une réponse oui/non. |
+| Aucun | `int`¹ | `42` |
+| `L` | `long` | `42L` |
+| `LL` | `long long` | `42LL` |
+| `U` | `unsigned int` | `42U` |
+| `UL` | `unsigned long` | `42UL` |
+| `ULL` | `unsigned long long` | `42ULL` |
 
-En C17, `<stdbool.h>` fournit `bool`, `true` et `false`. Lors de la conversion d’un nombre en booléen, zéro donne faux et toute autre valeur, même négative, donne vrai. Le type `void` sert notamment à indiquer qu’une fonction ne retourne aucune valeur ou que sa liste de paramètres est vide.
+¹ Le compilateur sélectionne automatiquement un type entier plus grand si la valeur ne peut pas être représentée par le type indiqué.
 
-### 2.2 Comment lire un octet ?
+> [!NOTE]
+> L'utilité des suffixes prendra tout son sens lorsque nous aborderons les expressions et les conversions de types. L'exemple suivant permet toutefois d'en illustrer l'intérêt dès maintenant.
 
-Un **bit** peut prendre deux valeurs. Avec trois bits, on forme 2 × 2 × 2 = 8 combinaisons. Avec huit bits, on en forme 256. La valeur maximale d’un entier non signé sur huit bits est 255, puisque zéro utilise déjà une combinaison.
+```c
+// Multiplication entre deux int : dépassement de capacité
+long long resultat_1 = 1000000 * 1000000;
+printf("%lld\n", resultat_1);
 
-Pour décoder `00011001` en binaire non signé, associez une puissance de deux à chaque position en partant de la droite.
+// Multiplication entre un long long et un int : calcul effectué en long long
+long long resultat_2 = 1000000LL * 1000000;
+printf("%lld\n", resultat_2);
+```
 
-| Poids | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Bit | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 1 |
-| Contribution | 0 | 0 | 0 | 16 | 8 | 0 | 0 | 1 |
+Exemple de résultat possible :
 
-La somme vaut 16 + 8 + 1 = **25**. En hexadécimal, on regroupe les bits par quatre. Les groupes `0001` et `1001` donnent `0x19`. Dans le code C, `25` et `0x19` désignent donc la même valeur.
+```text
+-727379968
+1000000000000
+```
 
-### 2.3 Comment représenter un entier négatif ?
+Dans le premier cas, le dépassement de capacité survient avant l'affectation du résultat à `resultat_1`. Le comportement est donc indéfini. Dans le second cas, le suffixe `LL` permet d'effectuer la multiplication avec le type `long long`, dont l'intervalle de valeurs représentables est suffisant.
 
-Sur les machines du cours, les entiers signés utilisent le **complément à deux**. Pour un entier signé de huit bits, le bit de gauche a un poids de −128. Les sept autres conservent leurs poids positifs.
+#### Type caractère
 
-| Bits | Lecture non signée | Lecture signée en complément à deux |
+Le type `char` est généralement employé pour représenter un caractère.
+
+```c
+char lettre = 'A';
+char chiffre = '7';
+```
+
+En C, `char` appartient à la catégorie des types entiers.
+
+> [!ERROR]
+> Ne confondez pas les guillemets simples (`'A'`), qui délimitent une constante caractère, et les guillemets doubles (`"A"`), qui délimitent une chaîne de caractères, même lorsque celle-ci ne contient qu'un seul caractère.
+
+#### Type booléen
+
+Un booléen représente l'une de deux valeurs logiques : vrai (`true`) ou faux (`false`).
+
+En C17, on utilise généralement les définitions fournies par `<stdbool.h>`.
+
+```c
+#include <stdbool.h>
+
+bool moteur_actif = true;
+bool circuit_ouvert = false;
+```
+
+#### Types à virgule flottante
+
+Les types à virgule flottante permettent de représenter des nombres comportant une partie fractionnaire.
+
+| Type | Description |
+|---|---|
+| `float` | Simple précision |
+| `double` | Double précision |
+| `long double` | Précision au moins égale à celle de `double` |
+
+```c
+float tension_v = 3.3f;
+double resistance_ohm = 47.52;
+```
+
+Ces types se distinguent notamment par leur précision et l'étendue des valeurs qu'ils peuvent représenter.
+
+### 2.4 Comment choisir un type ?
+
+Le choix d'un type dépend de la nature des données à représenter et des opérations à effectuer.
+
+| Donnée à représenter | Type suggéré |
+|---|---|
+| Nombre entier | `int` |
+| Nombre entier de grande magnitude | `long long` |
+| Nombre avec une partie fractionnaire | `double` |
+| Caractère | `char` |
+| État logique | `bool` |
+
+> [!NOTE]
+> En règle générale, privilégiez `int` pour les nombres entiers et `double` pour les nombres à virgule flottante, à moins qu'une contrainte particulière ne justifie l'emploi d'un autre type.
+
+Certains problèmes imposent toutefois des contraintes supplémentaires, notamment sur la taille des données en mémoire ou leur précision.
+
+### 2.5 Représentation des types en mémoire
+
+#### Taille des types
+
+Un objet occupe un espace mémoire dont la taille dépend de son type et de l'implémentation du langage C.
+
+Voici les tailles usuelles dans les environnements 64 bits utilisés dans ce cours :
+
+| Type | Windows (MSYS2 UCRT64) | macOS et Linux |
 |---|---:|---:|
-| `00000000` | 0 | 0 |
-| `01111111` | 127 | 127 |
-| `10000000` | 128 | −128 |
-| `11111011` | 251 | −5 |
-| `11111111` | 255 | −1 |
-
-Pour `11111011`, les sept bits de droite valent 123. La lecture signée donne −128 + 123 = −5. La lecture non signée donne 128 + 123 = 251. **Les bits seuls ne suffisent donc pas pour déterminer la valeur.**
-
-Sur *n* bits sans remplissage, l’intervalle non signé va de 0 à 2ⁿ − 1. En complément à deux, l’intervalle signé va de −2ⁿ⁻¹ à 2ⁿ⁻¹ − 1. Le côté négatif possède une valeur de plus parce que le côté positif partage ses combinaisons avec zéro.
-
-### 2.4 Quelle place occupe chaque type ?
-
-Les tailles suivantes sont courantes dans les environnements 64 bits du cours. C17 permet d’autres représentations. `short` signifie `short int` et `unsigned` signifie `unsigned int`.
-
-| Type | Windows avec MSYS2 UCRT64 | macOS et Linux usuels |
-|---|---:|---:|
-| `char`, `signed char`, `unsigned char` | 1 octet | 1 octet |
+| `char` | 1 octet | 1 octet |
 | `short` | 2 octets | 2 octets |
 | `int` | 4 octets | 4 octets |
 | `long` | 4 octets | 8 octets |
@@ -199,47 +276,21 @@ Les tailles suivantes sont courantes dans les environnements 64 bits du cours. C
 | `float` | 4 octets | 4 octets |
 | `double` | 8 octets | 8 octets |
 
-Le C garantit `sizeof(char) == 1`. La macro `CHAR_BIT` indique le nombre de bits de cette unité de mémoire, soit huit sur les postes usuels. `char`, `signed char` et `unsigned char` sont trois types distincts. Le choix du signe de `char` dépend de l’implémentation.
-
-**Programme de vérification** — `tailles.c`
+L'opérateur `sizeof` permet de déterminer la taille d'un type ou d'un objet.
 
 ```c
-#include <limits.h>
-#include <stdio.h>
+int temp_celsius = -4;
 
-int main(void)
-{
-    printf("Bits par unite : %d\n", CHAR_BIT);
-    printf("Taille de int : %zu\n", sizeof(int));
-    printf("Taille de long : %zu\n", sizeof(long));
-    printf("Intervalle de int : %d a %d\n", INT_MIN, INT_MAX);
-    printf("Maximum de unsigned int : %u\n", UINT_MAX);
-    return 0;
-}
+printf("%zu\n", sizeof(int));
+printf("%zu\n", sizeof(temp_celsius));
 ```
 
-`sizeof` est un opérateur. Son résultat a le type entier non signé `size_t`. Les parenthèses sont obligatoires autour d’un nom de type, comme dans `sizeof(int)`. Pour une variable ordinaire, `sizeof mesure` et `sizeof(mesure)` sont équivalents.
+Sur les plateformes utilisées dans le cours, ces deux expressions produisent le même résultat :
 
-**Quand la largeur fait partie du problème.** Un protocole qui réserve exactement 16 bits à une mesure justifie `uint16_t`, fourni par `<stdint.h>` sur les plateformes qui disposent de ce type. Un convertisseur de 12 bits peut produire 4 096 codes de 0 à 4 095. Ils tiennent dans un `uint16_t`, mais le type accepte aussi 4 096. Le programme doit donc vérifier séparément les limites du capteur.
-
-### 2.5 Pourquoi les flottants sont-ils approximatifs ?
-
-À droite du point binaire, les positions valent 1/2, 1/4, 1/8, etc. Ainsi, 2,5 s’écrit exactement 10.1 en base deux. Pour 0,1, il faudrait une infinité de chiffres binaires, comme pour 1/3 en décimal. La machine conserve une approximation.
-
-Un nombre flottant normalisé se décrit par un signe, une partie significative et un exposant. La partie significative détermine la précision. L’exposant permet de représenter des ordres de grandeur très différents. À précision fixe, l’écart entre deux valeurs représentables augmente en général avec leur grandeur.
-
-```c
-float a = 0.1f;
-double b = 0.1;
-printf("%.12f\n", a);
-printf("%.12f\n", b);
+```text
+4
+4
 ```
-
-Sur les plateformes usuelles du cours, on obtient `0.100000001490` et `0.100000000000`. La deuxième approximation est assez proche pour que l’arrondi à douze décimales masque l’écart. Demander plus de chiffres à `printf` ne rend pas la mesure plus précise.
-
-Un `float` courant offre environ 7 chiffres significatifs et un `double` environ 16. Ces chiffres se comptent à partir du premier chiffre significatif, y compris ceux avant la virgule. Pour les calculs du cours, `double` est un bon choix de départ.
-
-<a id="expressions"></a>
 
 ## 3. Expressions et conversions
 
