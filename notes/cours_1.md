@@ -2,51 +2,56 @@
 
 **Table des matières**
 
-- [1. Variables et mémoire](#variables)
-  - [1.1 Nom, valeur, type et adresse](#11-nom-valeur-type-et-adresse)
-  - [1.2 Déclaration, initialisation et affectation](#12-déclaration-initialisation-et-affectation)
-  - [1.3 Lecture d'une variable non initialisée](#13-lecture-dune-variable-non-initialisée)
-- [2. Types et représentation](#types)
-  - [2.1 Qu'est-ce qu'un type ?](#21-quest-ce-quun-type-)
-  - [2.2 Classification](#22-classification)
-  - [2.3 Types arithmétiques](#23-types-arithmétiques)
-    - [2.3.1 Types entiers](#231-types-entiers)
-    - [2.3.2 Suffixes des constantes entières](#232-suffixes-des-constantes-entières)
-    - [2.3.3 Type caractère](#233-type-caractère)
-    - [2.3.4 Séquences d'échappement](#234-séquences-déchappement)
-    - [2.3.5 Type booléen](#235-type-booléen)
-    - [2.3.6 Types à virgule flottante](#236-types-à-virgule-flottante)
-      - [2.3.6.1 Suffixes des constantes à virgule flottante](#2361-suffixes-des-constantes-à-virgule-flottante)
-      - [2.3.6.2 Erreurs de représentation](#2362-erreurs-de-représentation)
-  - [2.4 Comment choisir un type ?](#24-comment-choisir-un-type-)
-  - [2.5 Représentation des types en mémoire](#25-représentation-des-types-en-mémoire)
-    - [2.5.1 Taille des types](#251-taille-des-types)
-- [3. Expressions et conversions](#expressions)
-  - [3.1 Comment déterminer le résultat d’une expression ?](#31-comment-déterminer-le-résultat-dune-expression)
-  - [3.2 À quel moment une conversion intervient-elle ?](#32-à-quel-moment-une-conversion-intervient-elle)
-  - [3.3 Pourquoi le type de destination ne protège-t-il pas du dépassement ?](#33-pourquoi-le-type-de-destination-ne-protège-t-il-pas-du-dépassement)
-  - [3.4 Pour aller plus loin — Petits entiers et mélanges de signes](#34-pour-aller-plus-loin--petits-entiers-et-mélanges-de-signes)
-- [4. Affichage et valeurs de retour](#affichage)
-- [5. Constantes et prétraitement](#constantes)
-- [6. Fonctions et modules](#fonctions)
-  - [6.1 Le contrat d’une fonction](#61-le-contrat-dune-fonction)
-  - [6.2 Exemple complet en trois fichiers](#62-exemple-complet-en-trois-fichiers)
-  - [6.3 Que se passe-t-il à l’appel ?](#63-que-se-passe-t-il-à-lappel)
-- [7. Compilation et diagnostic](#compilation)
-  - [7.1 Du texte à l’exécutable](#71-du-texte-à-lexécutable)
-  - [7.2 Que contient chaque fichier intermédiaire ?](#72-que-contient-chaque-fichier-intermédiaire)
-  - [7.3 Où chercher lorsqu’un programme échoue ?](#73-où-chercher-lorsquun-programme-échoue)
-  - [7.4 Comment lire un arrêt dans le débogueur ?](#74-comment-lire-un-arrêt-dans-le-débogueur)
-- [8. Exercices de compréhension](#exercices)
-  - [8.1 Lire la mémoire](#81-lire-la-mémoire)
-  - [8.2 Retrouver la fraction perdue](#82-retrouver-la-fraction-perdue)
-  - [8.3 Choisir des données de test](#83-choisir-des-données-de-test)
-  - [8.4 Prévoir un dépassement](#84-prévoir-un-dépassement)
-  - [8.5 Distinguer substitution et calcul](#85-distinguer-substitution-et-calcul)
-  - [8.6 Raisonner sur un appel](#86-raisonner-sur-un-appel)
-  - [8.7 Localiser une erreur de construction](#87-localiser-une-erreur-de-construction)
-  - [8.8 Concevoir une fonction moyenne](#88-concevoir-une-fonction-moyenne)
-- [Corrigé raisonné](#corrige)
+- [INF147 — Notes du cours 1](#inf147--notes-du-cours-1)
+  - [1. Variables et mémoire](#1-variables-et-mémoire)
+    - [1.1 Nom, valeur, type et adresse](#11-nom-valeur-type-et-adresse)
+    - [1.2 Déclaration, initialisation et affectation](#12-déclaration-initialisation-et-affectation)
+    - [1.3 Identificateurs et noms réservés](#13-identificateurs-et-noms-réservés)
+      - [1.3.1 Mots-clés](#131-mots-clés)
+      - [1.3.2 Noms réservés](#132-noms-réservés)
+    - [1.4 Lecture d'une variable non initialisée](#14-lecture-dune-variable-non-initialisée)
+  - [2. Types et représentation](#2-types-et-représentation)
+    - [2.1 Qu'est-ce qu'un type ?](#21-quest-ce-quun-type-)
+    - [2.2 Classification](#22-classification)
+    - [2.3 Types arithmétiques](#23-types-arithmétiques)
+      - [2.3.1 Types entiers](#231-types-entiers)
+      - [2.3.2 Suffixes des constantes entières](#232-suffixes-des-constantes-entières)
+      - [2.3.3 Type caractère](#233-type-caractère)
+      - [2.3.4 Séquences d'échappement](#234-séquences-déchappement)
+      - [2.3.5 Type booléen](#235-type-booléen)
+      - [2.3.6 Types à virgule flottante](#236-types-à-virgule-flottante)
+        - [2.3.6.1 Suffixes des constantes à virgule flottante](#2361-suffixes-des-constantes-à-virgule-flottante)
+        - [2.3.6.2 Erreurs de représentation](#2362-erreurs-de-représentation)
+    - [2.4 Comment choisir un type ?](#24-comment-choisir-un-type-)
+    - [2.5 Représentation des types en mémoire](#25-représentation-des-types-en-mémoire)
+      - [2.5.1 Taille des types](#251-taille-des-types)
+  - [3. Expressions et conversions](#3-expressions-et-conversions)
+    - [3.1 Comment déterminer le résultat d’une expression ?](#31-comment-déterminer-le-résultat-dune-expression)
+    - [3.2 À quel moment une conversion intervient-elle ?](#32-à-quel-moment-une-conversion-intervient-elle)
+    - [3.3 Pourquoi le type de destination ne protège-t-il pas du dépassement ?](#33-pourquoi-le-type-de-destination-ne-protège-t-il-pas-du-dépassement)
+    - [3.4 Pour aller plus loin — Petits entiers et mélanges de signes](#34-pour-aller-plus-loin--petits-entiers-et-mélanges-de-signes)
+  - [4. Affichage et valeurs de retour](#4-affichage-et-valeurs-de-retour)
+  - [5. Constantes et prétraitement](#5-constantes-et-prétraitement)
+  - [6. Fonctions et modules](#6-fonctions-et-modules)
+    - [6.1 Le contrat d’une fonction](#61-le-contrat-dune-fonction)
+    - [6.2 Exemple complet en trois fichiers](#62-exemple-complet-en-trois-fichiers)
+    - [6.3 Que se passe-t-il à l’appel ?](#63-que-se-passe-t-il-à-lappel)
+  - [7. Compilation et diagnostic](#7-compilation-et-diagnostic)
+    - [7.1 Du texte à l’exécutable](#71-du-texte-à-lexécutable)
+    - [7.2 Que contient chaque fichier intermédiaire ?](#72-que-contient-chaque-fichier-intermédiaire)
+    - [7.3 Où chercher lorsqu’un programme échoue ?](#73-où-chercher-lorsquun-programme-échoue)
+    - [7.4 Comment lire un arrêt dans le débogueur ?](#74-comment-lire-un-arrêt-dans-le-débogueur)
+  - [8. Exercices de compréhension](#8-exercices-de-compréhension)
+    - [8.1 Lire la mémoire](#81-lire-la-mémoire)
+    - [8.2 Retrouver la fraction perdue](#82-retrouver-la-fraction-perdue)
+    - [8.3 Choisir des données de test](#83-choisir-des-données-de-test)
+    - [8.4 Prévoir un dépassement](#84-prévoir-un-dépassement)
+    - [8.5 Distinguer substitution et calcul](#85-distinguer-substitution-et-calcul)
+    - [8.6 Raisonner sur un appel](#86-raisonner-sur-un-appel)
+    - [8.7 Localiser une erreur de construction](#87-localiser-une-erreur-de-construction)
+    - [8.8 Concevoir une fonction moyenne](#88-concevoir-une-fonction-moyenne)
+  - [Corrigé raisonné](#corrigé-raisonné)
+  - [Repères dans la norme C17](#repères-dans-la-norme-c17)
 
 <a id="variables"></a>
 
@@ -88,7 +93,75 @@ Dans l'exemple précédent, la variable `temp_celsius` est **déclarée** de typ
 > - Les noms de variables sont écrits en **snake_case** : lettres minuscules et mots séparés par des traits de soulignement (`_`).
 > - Lorsqu'une variable représente une grandeur physique, son unité est indiquée en **suffixe** (p. ex. `temp_celsius`, `distance_m`, `vitesse_ms`).
 
-### 1.3 Lecture d'une variable non initialisée
+### 1.3 Identificateurs et noms réservés
+
+Un **identificateur** est un nom choisi par le programmeur pour désigner une variable, une fonction, un type ou une macro. En C, il doit respecter les règles suivantes :
+
+- Il est composé uniquement de **lettres** non accentuées (`a` à `z`, `A` à `Z`), de **chiffres** (`0` à `9`) et du **trait de soulignement** (`_`).
+- Il ne commence **jamais par un chiffre**.
+- Il ne contient ni espace, ni trait d'union (`-`), ni autre symbole.
+- Il ne peut pas être un **mot-clé** du langage.
+- Il est **sensible à la casse** : une majuscule et une minuscule sont des caractères différents.
+
+Ainsi, `vitesse`, `Vitesse` et `VITESSE` sont trois identificateurs distincts. Le code suivant déclare donc deux variables indépendantes :
+
+```c
+int compteur = 2;
+int Compteur = 3;   // Variable distincte de compteur
+```
+
+Une faute de casse produit une erreur de compilation si le nom mal écrit n'existe pas, ou un comportement inattendu s'il désigne une autre variable. C'est une raison de plus pour respecter systématiquement le **snake_case** en minuscules.
+
+La sensibilité à la casse s'applique aussi aux mots-clés : `int` est réservé, mais `Int` ne l'est pas. Un tel nom est toutefois à proscrire, car il prête à confusion.
+
+La norme garantit qu'au moins les 63 premiers caractères d'un identificateur sont significatifs, ce qui laisse amplement de place pour des noms descriptifs.
+
+| Identificateur | Valide ? | Raison |
+|---|---|---|
+| `distance_m` | Oui | Lettres et trait de soulignement. |
+| `capteur2` | Oui | Un chiffre est permis après le premier caractère. |
+| `2e_capteur` | Non | Commence par un chiffre. |
+| `temp-celsius` | Non | Le `-` est interprété comme une soustraction. |
+| `vitesse max` | Non | Contient une espace. |
+| `température` | À éviter | Les caractères accentués ne sont pas portables. |
+| `int` | Non | Mot-clé du langage. |
+| `Int` | À éviter | Valide, car différent de `int`, mais source de confusion. |
+
+#### 1.3.1 Mots-clés
+
+Les **mots-clés** ont un sens fixé par le langage et ne peuvent pas servir d'identificateurs. La norme C17 en définit 44 :
+
+```text
+auto       break      case       char       const      continue
+default    do         double     else       enum       extern
+float      for        goto       if         inline     int
+long       register   restrict   return     short      signed
+sizeof     static     struct     switch     typedef    union
+unsigned   void       volatile   while
+_Alignas   _Alignof   _Atomic    _Bool      _Complex   _Generic
+_Imaginary _Noreturn  _Static_assert        _Thread_local
+```
+
+> [!NOTE]
+> En C17, `bool`, `true` et `false` ne sont pas des mots-clés : ce sont des macros définies dans `<stdbool.h>` (voir la section 2.3.5). Elles doivent tout de même être traitées comme des noms réservés.
+
+#### 1.3.2 Noms réservés
+
+Certains identificateurs ne sont pas des mots-clés, mais sont **réservés** à l'implémentation (compilateur et bibliothèque standard). Les utiliser produit un **comportement indéfini**, même si le programme semble compiler correctement.
+
+| Forme | Exemple | Réservé |
+|---|---|---|
+| Commence par `_` suivi d'une majuscule | `_Valeur` | Partout. |
+| Commence par deux `_` | `__compteur` | Partout. |
+| Commence par `_` | `_total` | Au niveau du fichier (hors des fonctions). |
+| Nom de la bibliothèque standard | `printf`, `sqrt`, `INT_MAX` | Lorsque l'en-tête correspondant est inclus, et toujours pour les fonctions. |
+
+La norme réserve aussi des préfixes pour de futures extensions de la bibliothèque, notamment `is` et `to` suivis d'une minuscule, `str`, `mem` et `wcs` suivis d'une minuscule, ainsi que `E` suivi d'un chiffre ou d'une majuscule.
+
+> [!IMPORTANT]
+> Dans le cadre de ce cours, aucun identificateur ne doit commencer par un trait de soulignement ni reprendre le nom d'un élément de la bibliothèque standard.
+
+### 1.4 Lecture d'une variable non initialisée
 
 En C, une variable peut être déclarée sans être initialisée :
 
@@ -203,6 +276,21 @@ Ces types sont signés par défaut, c'est-à-dire qu'ils permettent de représen
 | `unsigned int` | Entier non signé | [0, 4 294 967 295] | [0, 65 535] |
 | `unsigned long` | Entier long non signé | [0, 4 294 967 295] | [0, 4 294 967 295] |
 | `unsigned long long` | Entier long long non signé | [0, 18 446 744 073 709 551 615] | [0, 18 446 744 073 709 551 615] |
+
+Les mots-clés `signed` et `unsigned` sont des **spécificateurs de type** qui permettent de choisir entre la version signée et la version non signée d'un type entier. Pour les types `short`, `int`, `long` et `long long`, le mot-clé `signed` est implicite.
+
+Certaines écritures sont donc équivalentes :
+
+| Écriture complète | Écriture abrégée |
+|---|---|
+| `signed short int` | `short` |
+| `signed int` | `int` ou `signed` |
+| `signed long int` | `long` |
+| `signed long long int` | `long long` |
+| `unsigned int` | `unsigned` |
+
+> [!NOTE]
+> Le type `char` constitue un cas particulier : son caractère signé ou non signé dépend de l'implémentation.
 
 > [!TIP]
 > Envisagez l'emploi d'un type non signé lorsque la grandeur représentée ne peut jamais être négative par définition (p. ex. une distance ou une durée en temps).
@@ -392,6 +480,27 @@ long double distance_m = 123456.789L;
 
 > [!ERROR]
 > En C, le séparateur décimal est le point (`.`), et non la virgule (`,`).
+
+Les constantes à virgule flottante peuvent aussi s'écrire en **notation exponentielle** (ou scientifique). La lettre `e` (ou `E`) se lit « fois dix puissance ».
+
+| Notation exponentielle | Valeur | Notation décimale |
+|---|---|---|
+| `1e-2` | 1 × 10⁻² | `0.01` |
+| `2.5e3` | 2,5 × 10³ | `2500.0` |
+| `4.7E-6` | 4,7 × 10⁻⁶ | `0.0000047` |
+| `6.022e23` | 6,022 × 10²³ | — |
+
+Cette notation est particulièrement utile pour les grandeurs très petites ou très grandes, fréquentes en génie :
+
+```c
+double capacite_farad      = 4.7e-6;      // 4,7 µF
+double frequence_hz        = 2.4e9;       // 2,4 GHz
+double charge_electron_c   = -1.602e-19;  // Charge électrique de l'électron
+float courant_ampere       = 1.5e-3F;     // 1,5 mA (suffixe F pour float)
+```
+
+> [!NOTE]
+> Une constante écrite en notation exponentielle est toujours de type à virgule flottante, même sans point décimal : `1e3` est un `double` valant 1000,0, et non l'entier `1000`.
 
 ##### 2.3.6.1 Suffixes des constantes à virgule flottante
 
@@ -846,6 +955,7 @@ Pour approfondir une règle précise, ces numéros renvoient à **ISO/IEC 9899:2
 | Démarrage et fin d’un programme hébergé | 5.1.2.2 |
 | Portée, durée de vie, types et représentations | 6.2.1, 6.2.4 à 6.2.6 |
 | Conversions arithmétiques | 6.3.1 |
+| Identificateurs, mots-clés et noms réservés | 6.4.1, 6.4.2 et 7.1.3 |
 | Appels, `sizeof`, conversions explicites et opérations multiplicatives | 6.5.2.2, 6.5.3.4, 6.5.4 et 6.5.5 |
 | Déclarations, définitions de fonctions et prétraitement | 6.7, 6.9.1 et 6.10 |
 | Sorties formatées | 7.21.6.1 et 7.21.6.3 |
