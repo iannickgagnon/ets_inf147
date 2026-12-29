@@ -11,36 +11,38 @@
       - [1.3.2 Noms réservés](#132-noms-réservés)
     - [1.4 Lecture d'une variable non initialisée](#14-lecture-dune-variable-non-initialisée)
   - [2. Types et représentation](#2-types-et-représentation)
-    - [2.1 Qu'est-ce qu'un type ?](#21-quest-ce-quun-type-)
+    - [2.1 Rôle d'un type](#21-rôle-dun-type)
     - [2.2 Classification](#22-classification)
     - [2.3 Types arithmétiques](#23-types-arithmétiques)
       - [2.3.1 Types entiers](#231-types-entiers)
-      - [2.3.2 Suffixes des constantes entières](#232-suffixes-des-constantes-entières)
+      - [2.3.2 Constantes entières](#232-constantes-entières)
       - [2.3.3 Type caractère](#233-type-caractère)
       - [2.3.4 Séquences d'échappement](#234-séquences-déchappement)
       - [2.3.5 Type booléen](#235-type-booléen)
       - [2.3.6 Types à virgule flottante](#236-types-à-virgule-flottante)
         - [2.3.6.1 Suffixes des constantes à virgule flottante](#2361-suffixes-des-constantes-à-virgule-flottante)
         - [2.3.6.2 Erreurs de représentation](#2362-erreurs-de-représentation)
-    - [2.4 Comment choisir un type ?](#24-comment-choisir-un-type-)
+    - [2.4 Choix d'un type](#24-choix-dun-type)
     - [2.5 Représentation des types en mémoire](#25-représentation-des-types-en-mémoire)
       - [2.5.1 Taille des types](#251-taille-des-types)
+      - [2.5.2 Représentation des entiers](#252-représentation-des-entiers)
+      - [2.5.3 Ordre des octets](#253-ordre-des-octets)
   - [3. Expressions et conversions](#3-expressions-et-conversions)
-    - [3.1 Comment déterminer le résultat d’une expression ?](#31-comment-déterminer-le-résultat-dune-expression)
-    - [3.2 À quel moment une conversion intervient-elle ?](#32-à-quel-moment-une-conversion-intervient-elle)
-    - [3.3 Pourquoi le type de destination ne protège-t-il pas du dépassement ?](#33-pourquoi-le-type-de-destination-ne-protège-t-il-pas-du-dépassement)
+    - [3.1 Évaluation d’une expression arithmétique](#31-évaluation-dune-expression-arithmétique)
+    - [3.2 Conversions implicites et explicites](#32-conversions-implicites-et-explicites)
+    - [3.3 Dépassement de capacité](#33-dépassement-de-capacité)
     - [3.4 Pour aller plus loin — Petits entiers et mélanges de signes](#34-pour-aller-plus-loin--petits-entiers-et-mélanges-de-signes)
-  - [4. Affichage et valeurs de retour](#4-affichage-et-valeurs-de-retour)
+  - [4. Entrées, sorties et valeur de retour](#4-entrées-sorties-et-valeur-de-retour)
   - [5. Constantes et prétraitement](#5-constantes-et-prétraitement)
   - [6. Fonctions et modules](#6-fonctions-et-modules)
     - [6.1 Le contrat d’une fonction](#61-le-contrat-dune-fonction)
     - [6.2 Exemple complet en trois fichiers](#62-exemple-complet-en-trois-fichiers)
-    - [6.3 Que se passe-t-il à l’appel ?](#63-que-se-passe-t-il-à-lappel)
+    - [6.3 Arguments, paramètres et passage par valeur](#63-arguments-paramètres-et-passage-par-valeur)
   - [7. Compilation et diagnostic](#7-compilation-et-diagnostic)
     - [7.1 Du texte à l’exécutable](#71-du-texte-à-lexécutable)
-    - [7.2 Que contient chaque fichier intermédiaire ?](#72-que-contient-chaque-fichier-intermédiaire)
-    - [7.3 Où chercher lorsqu’un programme échoue ?](#73-où-chercher-lorsquun-programme-échoue)
-    - [7.4 Comment lire un arrêt dans le débogueur ?](#74-comment-lire-un-arrêt-dans-le-débogueur)
+    - [7.2 Étapes de construction et fichiers intermédiaires](#72-étapes-de-construction-et-fichiers-intermédiaires)
+    - [7.3 Diagnostic des erreurs courantes](#73-diagnostic-des-erreurs-courantes)
+    - [7.4 Utilisation du débogueur](#74-utilisation-du-débogueur)
   - [8. Exercices de compréhension](#8-exercices-de-compréhension)
     - [8.1 Lire la mémoire](#81-lire-la-mémoire)
     - [8.2 Retrouver la fraction perdue](#82-retrouver-la-fraction-perdue)
@@ -57,14 +59,16 @@
 
 ## 1. Variables et mémoire
 
+Un programme manipule des données conservées en mémoire. Cette section présente la **variable**, l'outil de base pour nommer et conserver ces données : ses caractéristiques (nom, type, valeur et adresse), la façon de la déclarer et de la modifier, les règles que doit respecter son nom et le danger de lire une variable qui n'a pas encore reçu de valeur.
+
 ### 1.1 Nom, valeur, type et adresse
 
 Une **variable** est une région de stockage possédant un **nom** pouvant contenir une **valeur**. Le nom permet de désigner cet objet dans le programme, tandis que le **type** détermine la nature des valeurs qu'il peut représenter. Son **adresse** indique l'emplacement qu'il occupe en mémoire.
 
-De manière générale, nous avons :
+De manière générale, une déclaration avec initialisation prend la forme suivante :
 
 ```text
-identificateur = valeur;
+type identificateur = valeur;
 ```
 
 À titre d'illustration, considérez la déclaration d'une variable nommée `temp_celsius`, de type `int`, initialisée à la valeur `-4` :
@@ -110,6 +114,7 @@ int a = 1; int b = 2;     // Deux instructions sur une ligne
 > - Les noms de variables sont **descriptifs**.
 > - Les noms de variables sont écrits en **snake_case** : lettres minuscules et mots séparés par des traits de soulignement (`_`).
 > - Lorsqu'une variable représente une grandeur physique, son unité est indiquée en **suffixe** (p. ex. `temp_celsius`, `distance_m`, `vitesse_ms`).
+> - Les constantes symboliques définies avec `#define` sont écrites en **majuscules** (p. ex. `PI`, `TAUX_TPS`). Voir la section 5.
 
 ### 1.3 Identificateurs et noms réservés
 
@@ -121,18 +126,7 @@ Un **identificateur** est un nom choisi par le programmeur pour désigner une va
 - Il ne peut pas être un **mot-clé** du langage.
 - Il est **sensible à la casse** : une majuscule et une minuscule sont des caractères différents.
 
-Ainsi, `vitesse`, `Vitesse` et `VITESSE` sont trois identificateurs distincts. Le code suivant déclare donc deux variables indépendantes :
-
-```c
-int compteur = 2;
-int Compteur = 3;   // Variable distincte de compteur
-```
-
-Une faute de casse produit une erreur de compilation si le nom mal écrit n'existe pas, ou un comportement inattendu s'il désigne une autre variable. C'est une raison de plus pour respecter systématiquement le **snake_case** en minuscules.
-
-La sensibilité à la casse s'applique aussi aux mots-clés : `int` est réservé, mais `Int` ne l'est pas. Un tel nom est toutefois à proscrire, car il prête à confusion.
-
-La norme garantit qu'au moins les 63 premiers caractères d'un identificateur sont significatifs, ce qui laisse amplement de place pour des noms descriptifs.
+Ainsi, `vitesse`, `Vitesse` et `VITESSE` sont trois identificateurs distincts, et `Int` est un nom valide puisqu'il diffère du mot-clé `int`. Une faute de casse provoque une erreur de compilation si le nom mal écrit n'existe pas, ou un comportement inattendu s'il désigne une autre variable. C'est une raison de plus pour écrire systématiquement les noms de variables en minuscules.
 
 | Identificateur | Valide ? | Raison |
 |---|---|---|
@@ -165,16 +159,7 @@ _Imaginary _Noreturn  _Static_assert        _Thread_local
 
 #### 1.3.2 Noms réservés
 
-Certains identificateurs ne sont pas des mots-clés, mais sont **réservés** à l'implémentation (compilateur et bibliothèque standard). Les utiliser produit un **comportement indéfini**, même si le programme semble compiler correctement.
-
-| Forme | Exemple | Réservé |
-|---|---|---|
-| Commence par `_` suivi d'une majuscule | `_Valeur` | Partout. |
-| Commence par deux `_` | `__compteur` | Partout. |
-| Commence par `_` | `_total` | Au niveau du fichier (hors des fonctions). |
-| Nom de la bibliothèque standard | `printf`, `sqrt`, `INT_MAX` | Lorsque l'en-tête correspondant est inclus, et toujours pour les fonctions. |
-
-La norme réserve aussi des préfixes pour de futures extensions de la bibliothèque, notamment `is` et `to` suivis d'une minuscule, `str`, `mem` et `wcs` suivis d'une minuscule, ainsi que `E` suivi d'un chiffre ou d'une majuscule.
+Certains identificateurs, sans être des mots-clés, sont **réservés** à l'implémentation (compilateur et bibliothèque standard). C'est le cas, notamment, des noms qui commencent par un trait de soulignement et des noms de la bibliothèque standard (`printf`, `sqrt`, `INT_MAX`, etc.). Les utiliser produit un **comportement indéfini**, même si le programme semble compiler correctement.
 
 > [!IMPORTANT]
 > Dans le cadre de ce cours, aucun identificateur ne doit commencer par un trait de soulignement ni reprendre le nom d'un élément de la bibliothèque standard.
@@ -187,7 +172,7 @@ En C, une variable peut être déclarée sans être initialisée :
 int temp_celsius;
 ```
 
-Une variable locale non initialisée possède une **valeur indéterminée**. L'espace mémoire qui lui est réservé peut contenir des données résiduelles.
+Une variable **locale**, c'est-à-dire déclarée à l'intérieur d'une fonction comme `main`, possède alors une **valeur indéterminée** : l'espace mémoire qui lui est réservé peut contenir des données résiduelles. À l'inverse, une variable déclarée hors de toute fonction est automatiquement initialisée à zéro.
 
 Le code suivant est syntaxiquement valide, mais la lecture d'une variable non initialisée entraîne un **comportement indéfini** :
 
@@ -201,9 +186,7 @@ temp_celsius = -4;
 printf("%d\n", temp_celsius);
 ```
 
-Dans cet exemple, la fonction `printf` affiche la valeur de son deuxième argument, `temp_celsius`, sous la forme d'un entier décimal (`%d`). Nous reviendrons sur cette fonction ultérieurement.
-
-Aussi, les caractères `//` introduisent un **commentaire** qui s'étend jusqu'à la fin de la ligne. Les commentaires sont ignorés par le compilateur et servent à documenter le code sans en modifier le comportement.
+La fonction `printf` affiche ici la valeur de `temp_celsius` sous la forme d'un entier décimal (`%d`). Elle est présentée à la section 4. Les caractères `//` introduisent un commentaire (voir la section 5).
 
 Exemple de résultat possible :
 
@@ -212,19 +195,18 @@ Exemple de résultat possible :
 -4
 ```
 
+Ce résultat n'est pas garanti et peut varier d'une exécution à l'autre. En toute rigueur, le comportement indéfini de la première lecture peut compromettre le déroulement de l'ensemble du programme, y compris le second affichage.
+
 > [!IMPORTANT]
 > Toute variable doit, dans la mesure du possible, être initialisée dès sa déclaration à une valeur cohérente avec ce qu'elle représente. Dans tous les cas, une valeur doit lui avoir été donnée avant sa première lecture.
-
-> [!ERROR]
-> Dans tous les cas, une variable doit avoir été initialisée avant sa première lecture.
-
-Ce résultat n'est pas garanti et peut varier d'une exécution à l'autre. En toute rigueur, le comportement indéfini de la première lecture peut compromettre le déroulement de l'ensemble du programme, y compris le second affichage (c.-à-d. `-4`).
 
 <a id="types"></a>
 
 ## 2. Types et représentation
 
-### 2.1 Qu'est-ce qu'un type ?
+Toute donnée manipulée en C possède un **type**. Cette section explique le rôle d'un type, puis passe en revue les types arithmétiques (entiers, caractères, booléens et nombres à virgule flottante) et l'écriture de leurs constantes. Elle se termine par le choix d'un type adapté et par la représentation des valeurs en mémoire, octet par octet.
+
+### 2.1 Rôle d'un type
 
 Un **type** détermine :
 
@@ -269,6 +251,18 @@ Nous nous intéressons pour l'instant aux types arithmétiques. Les autres types
 
 ### 2.3 Types arithmétiques
 
+Les **types arithmétiques** regroupent tous les types qui représentent des nombres et sur lesquels on peut effectuer des calculs. Ils se divisent en deux familles :
+
+- Les **types entiers**, qui représentent des valeurs sans partie fractionnaire. Cette famille comprend aussi les caractères (`char`) et les booléens (`bool`), car ils sont codés par des entiers.
+- Les **types à virgule flottante**, qui représentent des valeurs pouvant comporter une partie fractionnaire, de façon approximative.
+
+```c
+int nombre_eleves = 32;        // Entier
+char note_lettre = 'A';        // Caractère, codé par un entier
+bool porte_ouverte = false;    // Booléen, codé par un entier
+double tension_v = 3.3;        // Virgule flottante
+```
+
 #### 2.3.1 Types entiers
 
 Les types entiers permettent de représenter des nombres sans partie fractionnaire. Les types dits **signés** (*signed*) permettent de représenter des valeurs négatives, positives ou nulles :
@@ -280,13 +274,20 @@ Les types entiers permettent de représenter des nombres sans partie fractionnai
 | `long` | Entier long | [−2 147 483 648, 2 147 483 647] | [−2 147 483 647, 2 147 483 647] |
 | `long long` | Entier long long | [−9 223 372 036 854 775 808, 9 223 372 036 854 775 807] | [−9 223 372 036 854 775 807, 9 223 372 036 854 775 807] |
 
-Les intervalles présentés correspondent à l'environnement Windows utilisé dans ce cours. Sous macOS et Linux 64 bits, le type `long` possède généralement le même intervalle que `long long`, soit de −9 223 372 036 854 775 808 à 9 223 372 036 854 775 807.
+La norme C17 impose des intervalles minimaux, mais chaque implémentation peut offrir des intervalles plus étendus. Par exemple, `long` occupe 8 octets sous macOS et Linux, contre 4 sous Windows (voir la section 2.5.1). La norme garantit seulement que les tailles de `short`, `int`, `long` et `long long` sont croissantes au sens large.
 
-La norme C17 impose des intervalles minimaux de valeurs représentables, mais laisse à chaque implémentation la possibilité d'offrir des intervalles plus étendus. Les limites propres à chaque implémentation sont définies dans l'en-tête `<limits.h>`.
+Les limites réelles de l'implémentation sont fournies par des macros de l'en-tête `<limits.h>` :
 
-La norme garantit également que la taille en mémoire des types `short`, `int`, `long` et `long long` est croissante au sens large. Ainsi, un `long` peut occuper autant de mémoire qu'un `int`, mais jamais moins.
+```c
+#include <limits.h>
 
-Ces types sont signés par défaut, c'est-à-dire qu'ils permettent de représenter des valeurs négatives et positives. Voici le tableau équivalent pour les valeurs limitées aux positifs ou **non signées** :
+printf("%d\n", INT_MIN);       // -2147483648
+printf("%d\n", INT_MAX);       // 2147483647
+printf("%u\n", UINT_MAX);      // 4294967295
+printf("%lld\n", LLONG_MAX);   // 9223372036854775807
+```
+
+Ces types sont signés par défaut. Voici le tableau équivalent pour les versions **non signées**, limitées aux valeurs positives ou nulles :
 
 | Type | Description | Intervalle sous Windows | Intervalle minimal garanti par C17 |
 |---|---|---:|---:|
@@ -295,27 +296,30 @@ Ces types sont signés par défaut, c'est-à-dire qu'ils permettent de représen
 | `unsigned long` | Entier long non signé | [0, 4 294 967 295] | [0, 4 294 967 295] |
 | `unsigned long long` | Entier long long non signé | [0, 18 446 744 073 709 551 615] | [0, 18 446 744 073 709 551 615] |
 
-Les mots-clés `signed` et `unsigned` sont des **spécificateurs de type** qui permettent de choisir entre la version signée et la version non signée d'un type entier. Pour les types `short`, `int`, `long` et `long long`, le mot-clé `signed` est implicite.
-
-Certaines écritures sont donc équivalentes :
-
-| Écriture complète | Écriture abrégée |
-|---|---|
-| `signed short int` | `short` |
-| `signed int` | `int` ou `signed` |
-| `signed long int` | `long` |
-| `signed long long int` | `long long` |
-| `unsigned int` | `unsigned` |
+Les mots-clés `signed` et `unsigned` sont des **spécificateurs de type** qui permettent de choisir entre la version signée et la version non signée d'un type entier. Le mot-clé `signed` est implicite : `int` équivaut à `signed int`, et `unsigned` seul équivaut à `unsigned int`.
 
 > [!NOTE]
 > Le type `char` constitue un cas particulier : son caractère signé ou non signé dépend de l'implémentation.
 
-> [!TIP]
-> Envisagez l'emploi d'un type non signé lorsque la grandeur représentée ne peut jamais être négative par définition (p. ex. une distance ou une durée en temps).
+> [!WARNING]
+> Préférez `int` par défaut, même pour une grandeur qui ne peut pas être négative. Une soustraction non signée dont le résultat mathématique serait négatif « fait le tour » de l'intervalle : `3u - 5u` vaut 4 294 967 294. Les mélanges de types signés et non signés réservent aussi des surprises (voir la section 3.4). Réservez les types non signés à la manipulation de bits.
 
-#### 2.3.2 Suffixes des constantes entières
+#### 2.3.2 Constantes entières
 
-Le suffixe `LL` dans `4200000000LL` indique que la constante entière est de type `long long`. Le langage C permet d'ajouter différents suffixes aux constantes entières pour préciser leur type :
+Une constante entière s'écrit habituellement en base 10, mais le C accepte aussi deux autres bases, signalées par un **préfixe** :
+
+| Base | Préfixe | Exemple | Valeur décimale |
+|---|---|---|---:|
+| Décimale | Aucun | `1500` | 1500 |
+| Hexadécimale | `0x` ou `0X` | `0x5DC` | 1500 |
+| Octale | `0` | `02734` | 1500 |
+
+La notation hexadécimale est très utilisée pour décrire le contenu de la mémoire, car chaque chiffre hexadécimal représente exactement 4 bits (voir la section 2.5.2).
+
+> [!WARNING]
+> Un zéro en tête change la base : `010` vaut 8, et non 10. N'ajoutez jamais de zéros pour aligner des nombres décimaux.
+
+Un **suffixe** permet en outre de préciser le type d'une constante entière :
 
 | Suffixe | Type | Exemple |
 |---|---|---|
@@ -363,19 +367,16 @@ char symbole = '?';
 char espace = ' ';
 ```
 
-En C, `char` appartient à la catégorie des types entiers. Chaque caractère est représenté par un code numérique selon un système d'encodage. Sur les plateformes utilisées dans ce cours, les caractères suivants correspondent aux codes ASCII :
+En C, `char` appartient à la catégorie des types entiers. Chaque caractère est représenté par un code numérique selon un système d'encodage. Sur les plateformes utilisées dans ce cours, il s'agit des codes ASCII, dont il suffit de retenir les plages suivantes :
 
-| Caractère | Code ASCII | Caractère | Code ASCII | Caractère | Code ASCII |
-|---|---:|---|---:|---|---:|
-| `'0'` à `'9'` | 48 à 57 | `'A'` à `'Z'` | 65 à 90 | `'a'` à `'z'` | 97 à 122 |
-| `'\0'` | 0 | `'!'` | 33 | `'+'` | 43 |
-| `'\t'` | 9 | `'"'` | 34 | `'-'` | 45 |
-| `'\n'` | 10 | `'#'` | 35 | `'.'` | 46 |
-| `'\r'` | 13 | `'$'` | 36 | `'/'` | 47 |
-| `' '` | 32 | `'%'` | 37 | `':'` | 58 |
-| `'\\'` | 92 | `'&'` | 38 | `';'` | 59 |
-| `'_'` | 95 | `'\''` | 39 | `'?'` | 63 |
-| `'~'` | 126 | `'*'` | 42 | `'@'` | 64 |
+| Caractères | Codes ASCII |
+|---|---:|
+| `'0'` à `'9'` | 48 à 57 |
+| `'A'` à `'Z'` | 65 à 90 |
+| `'a'` à `'z'` | 97 à 122 |
+| `' '` (espace) | 32 |
+
+La [table ASCII complète](https://fr.wikipedia.org/wiki/American_Standard_Code_for_Information_Interchange) peut être consultée au besoin.
 
 Il est donc possible d'afficher un caractère ou son code numérique :
 
@@ -393,30 +394,12 @@ A
 65
 ```
 
-Puisque les constantes caractères sont de type entier, il est possible d'effectuer des opérations arithmétiques sur celles-ci :
-
-```c
-printf("%c\n", 'A' + 32); 
-printf("%c\n", 'B' + ' ');
-```
-
-Résultat :
-
-```text
-a
-b
-```
-
-Dans les deux cas, on exploite le fait que les codes ASCII des lettres minuscules sont supérieurs de 32 (c.-à-d. `'A'` = 65 et `'a'` = `'A'` + 32 = 97) à ceux des lettres majuscules. Le caractère espace (`' '`) possède lui-même le code ASCII 32 : '`a'` = `'A'` + `' '` = 65 + 32 = 97.
+Puisque les constantes caractères sont de type entier, il est possible d'effectuer des opérations arithmétiques sur celles-ci. Par exemple, `printf("%c\n", 'A' + 32);` affiche `a`, car le code de chaque lettre minuscule est supérieur de 32 à celui de la majuscule correspondante (`'a'` = 65 + 32 = 97).
 
 > [!WARNING]
-> Ces exemples illustrent la nature entière des caractères. En pratique, on privilégiera les fonctions `tolower` et `toupper` de la bibliothèque standard (`<ctype.h>`) pour convertir des caractères en minuscules ou en majuscules.
-
-> [!WARNING]
-> Ne confondez pas le caractère `'7'` et l'entier `7`. Le caractère `'7'` possède le code numérique `55` dans l'encodage ASCII.
-
-> [!ERROR]
-> Ne confondez pas les guillemets simples (`'A'`), qui délimitent une constante caractère, et les guillemets doubles (`"A"`), qui délimitent une **chaîne de caractères**. Nous couvrirons ces dernières ultérieurement.
+> - En pratique, on privilégie les fonctions `tolower` et `toupper` de `<ctype.h>` pour changer la casse d'un caractère.
+> - Ne confondez pas le caractère `'7'`, dont le code ASCII est 55, et l'entier `7`.
+> - Les guillemets simples délimitent une constante caractère (`'A'`), tandis que les guillemets doubles délimitent une **chaîne de caractères** (`"A"`). Nous couvrirons ces dernières ultérieurement.
 
 #### 2.3.4 Séquences d'échappement
 
@@ -424,15 +407,15 @@ Certains caractères ne possèdent pas de symbole visible, comme un saut de lign
 
 Les **séquences d'échappement** (*escape sequences*) permettent de représenter ces caractères. Elles commencent par une barre oblique inverse (`\`).
 
-| Séquence | Description |
-|---|---|
-| `'\n'` | Saut de ligne |
-| `'\t'` | Tabulation horizontale |
-| `'\r'` | Retour chariot |
-| `'\0'` | Caractère nul (_null byte_) |
-| `'\\'` | Barre oblique inverse |
-| `'\''` | Guillemet simple |
-| `'\"'` | Guillemet double |
+| Séquence | Description | Code ASCII |
+|---|---|---:|
+| `'\n'` | Saut de ligne | 10 |
+| `'\t'` | Tabulation horizontale | 9 |
+| `'\r'` | Retour chariot | 13 |
+| `'\0'` | Caractère nul (_null byte_) | 0 |
+| `'\\'` | Barre oblique inverse | 92 |
+| `'\''` | Guillemet simple | 39 |
+| `'\"'` | Guillemet double | 34 |
 
 Les séquences d'échappement peuvent également être utilisées dans les chaînes de caractères :
 
@@ -451,10 +434,8 @@ A       B       C
 C:\Documents\INF147
 ```
 
-Nous utilisions déjà la séquence `\n` dans nos exemples précédents pour effectuer un saut de ligne après chaque affichage.
-
 > [!NOTE]
-> Bien qu'une séquence d'échappement soit écrite à l'aide de plusieurs caractères dans le code source, elle représente un seul caractère. Autrement dit, `\n` correspond 'a un caractère plutôt que deux.
+> Bien qu'une séquence d'échappement soit écrite à l'aide de plusieurs caractères dans le code source, elle représente un seul caractère. Autrement dit, `\n` correspond à un caractère plutôt que deux.
 
 > [!WARNING]
 > Ne confondez pas le caractère nul `'\0'`, dont le code numérique est 0, et le caractère `'0'`, dont le code ASCII est 48.
@@ -473,6 +454,10 @@ bool moteur_actif = true;
 bool circuit_ouvert = false;
 ```
 
+En C, un booléen est un entier : `true` vaut `1` et `false` vaut `0`. Ainsi, `printf("%d\n", moteur_actif);` affiche `1`.
+
+Inversement, toute valeur numérique peut servir de condition : `0` est faux, et **toute valeur non nulle est vraie**. Nous exploiterons cette règle avec l'instruction `if`.
+
 #### 2.3.6 Types à virgule flottante
 
 Les types à virgule flottante (*floating-point types*) permettent de représenter des nombres pouvant comporter une partie fractionnaire. Ils sont notamment utilisés pour représenter des grandeurs physiques telles que la tension, la température, la vitesse ou la résistance électrique.
@@ -490,6 +475,8 @@ Ces types se distinguent par deux propriétés :
 - **Précision** : le nombre de chiffres significatifs qu'ils permettent de représenter.
 - **Étendue** : l'intervalle des valeurs qu'ils permettent de représenter.
 
+Les limites exactes sont fournies par l'en-tête `<float.h>` (p. ex. `FLT_MAX` et `DBL_MAX`).
+
 ```c
 float tension_v = 3.3F;
 double resistance_ohm = 47.52;
@@ -499,22 +486,14 @@ long double distance_m = 123456.789L;
 > [!ERROR]
 > En C, le séparateur décimal est le point (`.`), et non la virgule (`,`).
 
-Les constantes à virgule flottante peuvent aussi s'écrire en **notation exponentielle** (ou scientifique). La lettre `e` (ou `E`) se lit « fois dix puissance ».
-
-| Notation exponentielle | Valeur | Notation décimale |
-|---|---|---|
-| `1e-2` | 1 × 10⁻² | `0.01` |
-| `2.5e3` | 2,5 × 10³ | `2500.0` |
-| `4.7E-6` | 4,7 × 10⁻⁶ | `0.0000047` |
-| `6.022e23` | 6,022 × 10²³ | — |
+Les constantes à virgule flottante peuvent aussi s'écrire en **notation exponentielle** (ou scientifique). La lettre `e` (ou `E`) se lit « fois dix puissance » : `1e-2` vaut 1 × 10⁻², soit `0.01`, et `2.5e3` vaut 2,5 × 10³, soit `2500.0`.
 
 Cette notation est particulièrement utile pour les grandeurs très petites ou très grandes, fréquentes en génie :
 
 ```c
 double capacite_farad      = 4.7e-6;      // 4,7 µF
 double frequence_hz        = 2.4e9;       // 2,4 GHz
-double charge_electron_c   = -1.602e-19;  // Charge électrique de l'électron
-float courant_ampere       = 1.5e-3F;     // 1,5 mA (suffixe F pour float)
+float courant_ampere       = 1.5e-3F;     // 1,5 mA
 ```
 
 > [!NOTE]
@@ -551,22 +530,26 @@ Résultat sur les plateformes utilisées dans ce cours :
 0.10000000000000001
 ```
 
-On constate que le type `double` offre une approximation plus précise que le type `float`.
+On constate que le type `double` offre une approximation plus précise que le type `float`. Ces représentations suivent la norme [IEEE 754](https://standards.ieee.org/ieee/754/6210/) (formats `binary32` et `binary64`), que l'outil [IEEE-754 Floating Point Converter](https://www.h-schmidt.net/FloatConverter/IEEE754.html) permet d'explorer.
 
-La représentation des nombres à virgule flottante repose généralement sur la norme [IEEE 754](https://standards.ieee.org/ieee/754/6210/), qui définit notamment les formats simple précision (`binary32`) et double précision (`binary64`).
+Conséquence directe : deux calculs mathématiquement égaux peuvent produire des valeurs différentes.
 
-L'outil interactif [IEEE-754 Floating Point Converter](https://www.h-schmidt.net/FloatConverter/IEEE754.html) permet de visualiser :
+```c
+double somme = 0.1 + 0.2;
+printf("%d\n", somme == 0.3);   // Affiche 0 : la comparaison est fausse
+```
 
-- La représentation binaire d'un nombre en simple précision.
-- La valeur réellement représentée.
-- L'erreur de représentation.
-
-Nous reviendrons sur ces notions dans la section consacrée à la représentation interne des données.
+> [!WARNING]
+> Ne comparez pas deux nombres à virgule flottante avec `==`. Vérifiez plutôt que leur écart, en valeur absolue (`fabs`, de `<math.h>`), est inférieur à une tolérance adaptée au problème (ex: `1e-9`) :
+>
+> ```c
+> if (fabs(somme - 0.3) < 1e-9)
+> ```
 
 > [!TIP]
 > Privilégiez le type `double` pour les calculs numériques, à moins que des contraintes de mémoire, de performance ou de compatibilité matérielle ne justifient l'emploi d'un autre type.
 
-### 2.4 Comment choisir un type ?
+### 2.4 Choix d'un type
 
 Le choix d'un type dépend de la nature des données à représenter et des opérations à effectuer.
 
@@ -578,16 +561,13 @@ Le choix d'un type dépend de la nature des données à représenter et des opé
 | Caractère | `char` |
 | État logique | `bool` |
 
-> [!NOTE]
-> En règle générale, privilégiez `int` pour les nombres entiers et `double` pour les nombres à virgule flottante, à moins qu'une contrainte particulière ne justifie l'emploi d'un autre type.
-
-Certains problèmes imposent toutefois des contraintes supplémentaires, notamment sur la taille des données en mémoire ou leur précision.
-
 ### 2.5 Représentation des types en mémoire
+
+Toute valeur est finalement stockée en mémoire sous la forme d'une suite de bits. Cette section précise combien d'octets occupe chaque type, comment les bits d'un entier sont interprétés et dans quel ordre les octets d'une valeur sont rangés. Ces notions permettent de lire directement le contenu de la mémoire, par exemple dans le débogueur.
 
 #### 2.5.1 Taille des types
 
-Un objet occupe un espace mémoire dont la taille dépend de son type et de l'implémentation du langage C.
+La mémoire est organisée en octets de 8 bits, chacun possédant sa propre adresse. On dit alors que la mémoire est adressable par octet (byte-addressable), puisque l’octet constitue la plus petite unité de mémoire individuellement adressable. Un objet occupe un ou plusieurs octets consécutifs, dont le nombre dépend de son type et de l'implémentation du langage C.
 
 Voici les tailles usuelles dans les environnements 64 bits utilisés dans ce cours :
 
@@ -617,13 +597,75 @@ Sur les plateformes utilisées dans le cours, ces deux expressions produisent le
 4
 ```
 
+#### 2.5.2 Représentation des entiers
+
+Un entier non signé est stocké en **binaire** : chaque bit possède un poids qui est une puissance de 2. Sur un octet :
+
+| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Poids | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+Par exemple, `00001101` vaut 8 + 4 + 1 = 13.
+
+Les entiers signés sont représentés en **complément à deux** : le bit de gauche reçoit un poids **négatif**, soit −128 sur un octet. Les autres poids sont inchangés.
+
+| Bits | Comme `unsigned char` | Comme `signed char` |
+|---|---:|---:|
+| `00000000` | 0 | 0 |
+| `01111111` | 127 | 127 |
+| `10000000` | 128 | −128 |
+| `11111111` | 255 | −1 |
+
+Cette règle explique l'asymétrie des intervalles : [−128, 127] sur 8 bits, [−2³¹, 2³¹ − 1] pour un `int` de 32 bits. Pour obtenir la représentation de −x, on inverse tous les bits de x, puis on ajoute 1 : 5 = `00000101` donne `11111010`, puis `11111011` = −5.
+
+> [!IMPORTANT]
+> Une même suite de bits peut représenter des valeurs différentes. Pour interpréter le contenu de la mémoire, il faut connaître le **type** de l'objet.
+
+Comme les suites de bits sont longues, on les écrit en **hexadécimal** : chaque chiffre hexadécimal (`0` à `9`, puis `A` à `F`) représente 4 bits. Un octet s'écrit donc avec deux chiffres, par exemple `11111111` = `0xFF` et `11011100` = `0xDC`.
+
+#### 2.5.3 Ordre des octets
+
+Un `int` de 4 octets occupe 4 adresses consécutives. Les processeurs utilisés dans ce cours (x86-64 et ARM) rangent l'octet de **poids faible** à la plus petite adresse. On parle d'ordre **petit-boutiste** (*little-endian*).
+
+```c
+int salaire = 1500;   // 1500 = 0x000005DC
+```
+
+| Adresse | `&salaire` | `+1` | `+2` | `+3` |
+|---|---|---|---|---|
+| Octet | `dc` | `05` | `00` | `00` |
+
+C'est ce qu'affiche l'inspecteur de mémoire de VS Code (Memory Inspector). Pour retrouver la valeur `0x000005DC`, il faut donc lire les octets dans l'ordre inverse.
+
 <a id="expressions"></a>
 
 ## 3. Expressions et conversions
 
-### 3.1 Comment déterminer le résultat d’une expression ?
+Les variables servent à effectuer des calculs, qui s’écrivent sous forme d’expressions. Cette section définit ce qu’est une expression et une conversion, puis explique comment le type des opérandes détermine le résultat d’un calcul, quand une valeur change de type et pourquoi un calcul peut dépasser la capacité de son type.
 
-Une **expression** combine des valeurs et des opérations. Ses **opérandes** sont les éléments sur lesquels agit un opérateur. Dans `5 / 2`, les deux opérandes ont le type `int`. Le quotient entier vaut 2. En C17, la division entière tronque vers zéro, donc `-5 / 2` vaut −2.
+Une **expression** est une combinaison de valeurs (constantes, variables, appels de fonction) et d’**opérateurs** qui produit une **valeur** d’un **type** donné. Une constante ou une variable seule constitue déjà une expression.
+
+| Code | Expression ? | Explication |
+|---|---|---|
+| `42` | Oui | Constante : vaut 42, de type `int`. |
+| `temp_celsius` | Oui | Variable : vaut son contenu, de type `int`. |
+| `temp_celsius * 2 + 1` | Oui | Calcul : vaut un `int`. |
+| `x = 5` | Oui | Affectation : vaut la valeur affectée, soit 5. |
+| `int x` | Non | Déclaration : introduit un nom sans produire de valeur. |
+| `x = 5;` | Non | Instruction : une expression suivie d’un point-virgule. |
+| `#define PI 3.14159` | Non | Directive : traitée par le préprocesseur avant la compilation. |
+
+Une **conversion** change le type d’une valeur, ce qui peut modifier cette valeur. Elle est **implicite** lorsque le langage l’effectue automatiquement, et **explicite** lorsque le programmeur l’écrit en plaçant le type voulu entre parenthèses devant l’expression. On parle alors de *cast* :
+
+```c
+double d = 7;               // Implicite : l’int 7 devient le double 7.0
+int i = 3.9;                // Implicite : la fraction est perdue, i vaut 3
+double r = (double)7 / 2;   // Explicite : 7.0 / 2 vaut 3.5
+```
+
+### 3.1 Évaluation d’une expression arithmétique
+
+Les **opérandes** sont les éléments sur lesquels agit un opérateur, et leur type détermine celui du résultat. Dans `5 / 2`, les deux opérandes ont le type `int`. Le quotient entier vaut 2. En C17, la division entière tronque vers zéro, donc `-5 / 2` vaut −2.
 
 | Expression | Type du résultat | Valeur | Explication |
 |---|---|---:|---|
@@ -637,9 +679,9 @@ Une **expression** combine des valeurs et des opérations. Ses **opérandes** so
 
 Pour élever un nombre au carré, écrivez `x * x`. L’opérateur `^` effectue un OU exclusif bit à bit. Ainsi, `5 ^ 2` donne 7, car les bits `101` et `010` diffèrent aux trois positions.
 
-### 3.2 À quel moment une conversion intervient-elle ?
+### 3.2 Conversions implicites et explicites
 
-Une conversion **implicite** découle des règles du langage. Une conversion **explicite** s’écrit entre parenthèses devant l’expression à convertir. On l’appelle aussi un *cast*.
+L’exemple suivant enchaîne deux conversions implicites :
 
 ```c
 int x = 2.9;
@@ -662,7 +704,7 @@ double b = 3.3 * lecture / 4095;
 
 Pour `a`, le quotient entier vaut zéro. Toutes les lectures de 0 à 4 094 produisent donc la même tension. Pour `b`, le produit fait intervenir un `double` dès le départ. Le quotient vaut environ 1,6504 V. Tester uniquement les deux extrémités du capteur laisserait passer l’erreur.
 
-### 3.3 Pourquoi le type de destination ne protège-t-il pas du dépassement ?
+### 3.3 Dépassement de capacité
 
 Sur un poste où `INT_MAX` vaut 2 147 483 647, le carré de 50 000 vaut mathématiquement 2 500 000 000. Examinez séparément les deux écritures.
 
@@ -693,7 +735,9 @@ Autre piège, `-1 < 1u` est faux. Pour cette comparaison entre `int` et `unsigne
 
 <a id="affichage"></a>
 
-## 4. Affichage et valeurs de retour
+## 4. Entrées, sorties et valeur de retour
+
+Un programme exécuté dans un terminal communique avec l’utilisateur par du texte. Cette section présente la structure minimale d’un programme (la fonction `main` et sa valeur de retour), l’affichage formaté avec `printf` et la lecture de valeurs au clavier avec `scanf`.
 
 Dans un programme exécuté depuis le terminal, `int main(void)` définit la fonction principale sans paramètre. `printf` écrit sur la sortie standard, normalement le terminal. `return 0;` termine `main` en indiquant au système que l’exécution a réussi.
 
@@ -717,17 +761,32 @@ Le premier `%d` correspond à `nombre`, le second à `nombre * nombre`. La séqu
 | `%ld` ou `%lld` | `long` ou `long long` | `printf("%lld", 42LL);` |
 | `%zu` | `size_t` | `printf("%zu", sizeof(int));` |
 | `%f` ou `%.2f` | `double` | `printf("%.2f", 2.5);` |
-| `%c` | Caractère transmis comme `int` | `printf("%c", 'V');` |
+| `%c` | Caractère transmis comme `int` | `printf("%c", ’V’);` |
 | `%s` | Chaîne de caractères | `printf("%s", "volts");` |
 | `%%` | Aucun argument supplémentaire | `printf("100 %%");` |
 
 Les arguments de type `float` deviennent des `double` lorsqu’on les transmet dans la partie variable de `printf`. Le format décrit comment lire l’argument reçu. Ainsi, `printf("%f", 5);` a un comportement indéfini. Écrivez `printf("%f", 5.0);` pour fournir le type attendu.
 
-**Caractère ou texte ?** En C, `'5'` est une constante de caractère de type `int`. Sa valeur est le code du caractère, soit 53 en ASCII. `5` est le nombre cinq. `"5"` est un tableau de deux `char`, le caractère `'5'` puis le caractère nul `'\0'` qui marque la fin de la chaîne. C’est pourquoi `sizeof("5")` vaut 2.
+La fonction `scanf` lit des valeurs saisies au clavier. Elle reçoit l’**adresse** de chaque variable à remplir, d’où l’opérateur `&` :
+
+```c
+int nombre = 0;
+double tension_v = 0.0;
+
+scanf("%d", &nombre);
+scanf("%lf", &tension_v);
+```
+
+> [!WARNING]
+> Avec `scanf`, le format d’un `double` est `%lf`, et non `%f`, qui est réservé aux `float`. Cette asymétrie avec `printf` est une source d’erreurs fréquente. Un `&` oublié entraîne lui aussi un comportement indéfini que `gcc` le signale par un avertissement.
+
+**Caractère, nombre ou chaîne.** En C, `’5’` est une constante de caractère de type `int`. Sa valeur est le code du caractère, soit 53 en ASCII. `5` est le nombre cinq. `"5"` est un tableau de deux `char`, le caractère `’5’` puis le caractère nul `’\0’` qui marque la fin de la chaîne. C’est pourquoi `sizeof("5")` vaut 2.
 
 <a id="constantes"></a>
 
 ## 5. Constantes et prétraitement
+
+Le **préprocesseur** transforme le texte du code source avant la compilation : il traite les **directives**, qui commencent par `#` (`#include`, `#define`), et retire les commentaires. Cette section compare trois façons d’écrire une valeur qui ne change pas pendant l’exécution (constante littérale, macro et objet `const`), montre le piège de la substitution textuelle des macros et présente les commentaires.
 
 | Écriture | Mécanisme | Conséquence |
 |---|---|---|
@@ -746,9 +805,13 @@ Après substitution, la déclaration devient `int resultat = 2 + 3 * 2 + 3;`. Le
 
 Pour une valeur locale dont le type importe, `const` fournit généralement une déclaration plus lisible. Une macro reste utile lorsque le préprocesseur lui-même doit connaître la valeur. En C17, un objet `const int` n’est pas en général une expression constante entière au sens de la norme.
 
+**Commentaires.** Les caractères `//` introduisent un commentaire qui s’étend jusqu’à la fin de la ligne, tandis que `/* ... */` délimite un commentaire pouvant couvrir plusieurs lignes. Les commentaires sont retirés avant la compilation proprement dite : ils disparaissent du fichier produit par `gcc -E`. Ils documentent donc le code sans en modifier le comportement.
+
 <a id="fonctions"></a>
 
 ## 6. Fonctions et modules
+
+Une **fonction** regroupe des instructions sous un nom. Elle reçoit des valeurs en entrée et peut retourner un résultat. Un **module** regroupe des fonctions apparentées dans deux fichiers : un **en-tête** (`.h`), qui annonce ce que le module offre, et un **fichier source** (`.c`), qui l’implémente. Cette section présente le contrat d’une fonction, un exemple complet réparti en trois fichiers et le déroulement d’un appel.
 
 ### 6.1 Le contrat d’une fonction
 
@@ -801,7 +864,7 @@ int main(void)
 }
 ```
 
-### 6.3 Que se passe-t-il à l’appel ?
+### 6.3 Arguments, paramètres et passage par valeur
 
 L’**argument** est l’expression fournie par l’appelant. Le **paramètre** est la variable locale qui reçoit la valeur correspondante. Le C transmet les arguments **par valeur**. Dans `carre(x)`, modifier le paramètre `nombre` ne change donc pas la variable `x` de l’appelant.
 
@@ -812,6 +875,8 @@ En C17, `int lire(void);` déclare explicitement une fonction sans paramètre. L
 <a id="compilation"></a>
 
 ## 7. Compilation et diagnostic
+
+Le code source n’est pas directement exécutable : la **chaîne de compilation** doit le traduire en code machine. Cette section décrit les étapes de cette traduction et les fichiers qu’elle produit, puis propose une démarche pour diagnostiquer les erreurs à l’aide des messages du compilateur et du débogueur.
 
 ### 7.1 Du texte à l’exécutable
 
@@ -832,7 +897,7 @@ Avec Clang, remplacez `gcc` par `clang`. Pour lancer le résultat, utilisez `.\p
 | `-O0` | Désactive la plupart des optimisations. Le premier caractère est la lettre O, le second le chiffre zéro. |
 | `-o programme` | Donne un nom au fichier produit. |
 
-### 7.2 Que contient chaque fichier intermédiaire ?
+### 7.2 Étapes de construction et fichiers intermédiaires
 
 Les commandes suivantes décomposent la construction. Les fichiers intermédiaires restent sur le disque pour permettre leur examen.
 
@@ -848,9 +913,9 @@ Chaque fichier `.c`, après prétraitement, forme une **unité de traduction**. 
 
 Quand vous lancez le programme, le système d’exploitation charge l’exécutable et prépare son exécution. Le code de démarrage appelle ensuite `main`. Modifier le texte d’un fichier `.c` ne change donc rien au programme déjà construit.
 
-**Quels fichiers reconstruire ?** Si vous modifiez seulement le corps de `carre`, reconstruisez `calcul.o` puis refaites l’édition des liens. Si vous modifiez le prototype dans `calcul.h`, recompilez tous les fichiers qui en dépendent, ici `main.c` et `calcul.c`. Pour un petit projet, relancer la commande complète est souvent le plus simple.
+**Fichiers à reconstruire.** Si vous modifiez seulement le corps de `carre`, reconstruisez `calcul.o` puis refaites l’édition des liens. Si vous modifiez le prototype dans `calcul.h`, recompilez tous les fichiers qui en dépendent, ici `main.c` et `calcul.c`. Pour un petit projet, relancer la commande complète est souvent le plus simple.
 
-### 7.3 Où chercher lorsqu’un programme échoue ?
+### 7.3 Diagnostic des erreurs courantes
 
 | Symptôme | Première vérification |
 |---|---|
@@ -863,7 +928,7 @@ Quand vous lancez le programme, le système d’exploitation charge l’exécuta
 
 Dans VS Code, `tasks.json` peut préciser la commande de construction et `launch.json` le programme que le débogueur doit lancer. Si la tâche compile seulement le fichier actif, le module `calcul.c` risque de manquer. Consultez la commande réellement affichée dans le terminal.
 
-### 7.4 Comment lire un arrêt dans le débogueur ?
+### 7.4 Utilisation du débogueur
 
 Un point d’arrêt interrompt généralement le programme **avant** l’exécution de la ligne indiquée. Si cette ligne initialise `resultat`, attendez de l’avoir franchie avant d’interpréter sa valeur.
 
@@ -877,6 +942,8 @@ Un point d’arrêt interrompt généralement le programme **avant** l’exécut
 <a id="exercices"></a>
 
 ## 8. Exercices de compréhension
+
+Ces exercices mobilisent les notions des sections 1 à 7.
 
 Pour chaque exercice, écrivez une prédiction et justifiez-la avant de consulter le corrigé. Les exemples supposent des octets de huit bits et des `int` de 32 bits en complément à deux.
 
