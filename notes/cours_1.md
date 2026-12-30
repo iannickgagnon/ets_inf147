@@ -22,11 +22,10 @@
       - [2.3.6 Types à virgule flottante](#236-types-à-virgule-flottante)
         - [2.3.6.1 Suffixes des constantes à virgule flottante](#2361-suffixes-des-constantes-à-virgule-flottante)
         - [2.3.6.2 Erreurs de représentation](#2362-erreurs-de-représentation)
-    - [2.4 Choix d'un type](#24-choix-dun-type)
-    - [2.5 Représentation des types en mémoire](#25-représentation-des-types-en-mémoire)
-      - [2.5.1 Taille des types](#251-taille-des-types)
-      - [2.5.2 Représentation des entiers](#252-représentation-des-entiers)
-      - [2.5.3 Ordre des octets](#253-ordre-des-octets)
+    - [2.4 Représentation des types en mémoire](#24-représentation-des-types-en-mémoire)
+      - [2.4.1 Taille des types](#241-taille-des-types)
+      - [2.4.2 Représentation des entiers](#242-représentation-des-entiers)
+      - [2.4.3 Ordre des octets](#243-ordre-des-octets)
   - [3. Expressions et conversions](#3-expressions-et-conversions)
     - [3.1 Évaluation d’une expression arithmétique](#31-évaluation-dune-expression-arithmétique)
     - [3.2 Conversions implicites et explicites](#32-conversions-implicites-et-explicites)
@@ -204,7 +203,7 @@ Ce résultat n'est pas garanti et peut varier d'une exécution à l'autre. En to
 
 ## 2. Types et représentation
 
-Toute donnée manipulée en C possède un **type**. Cette section explique le rôle d'un type, puis passe en revue les types arithmétiques (entiers, caractères, booléens et nombres à virgule flottante) et l'écriture de leurs constantes. Elle se termine par le choix d'un type adapté et par la représentation des valeurs en mémoire, octet par octet.
+Toute donnée manipulée en C possède un **type**. Cette section explique le rôle d'un type, puis passe en revue les types arithmétiques (entiers, caractères, booléens et nombres à virgule flottante) et l'écriture de leurs constantes. Elle se termine par la représentation des valeurs en mémoire, octet par octet.
 
 ### 2.1 Rôle d'un type
 
@@ -274,7 +273,7 @@ Les types entiers permettent de représenter des nombres sans partie fractionnai
 | `long` | Entier long | [−2 147 483 648, 2 147 483 647] | [−2 147 483 647, 2 147 483 647] |
 | `long long` | Entier long long | [−9 223 372 036 854 775 808, 9 223 372 036 854 775 807] | [−9 223 372 036 854 775 807, 9 223 372 036 854 775 807] |
 
-La norme C17 impose des intervalles minimaux, mais chaque implémentation peut offrir des intervalles plus étendus. Par exemple, `long` occupe 8 octets sous macOS et Linux, contre 4 sous Windows (voir la section 2.5.1). La norme garantit seulement que les tailles de `short`, `int`, `long` et `long long` sont croissantes au sens large.
+La norme C17 impose des intervalles minimaux, mais chaque implémentation peut offrir des intervalles plus étendus. Par exemple, `long` occupe 8 octets sous macOS et Linux, contre 4 sous Windows (voir la section 2.4.1). La norme garantit seulement que les tailles de `short`, `int`, `long` et `long long` sont croissantes au sens large.
 
 Les limites réelles de l'implémentation sont fournies par des macros de l'en-tête `<limits.h>` :
 
@@ -314,7 +313,7 @@ Une constante entière s'écrit habituellement en base 10, mais le C accepte aus
 | Hexadécimale | `0x` ou `0X` | `0x5DC` | 1500 |
 | Octale | `0` | `02734` | 1500 |
 
-La notation hexadécimale est très utilisée pour décrire le contenu de la mémoire, car chaque chiffre hexadécimal représente exactement 4 bits (voir la section 2.5.2).
+La notation hexadécimale est très utilisée pour décrire le contenu de la mémoire, car chaque chiffre hexadécimal représente exactement 4 bits (voir la section 2.4.2).
 
 > [!WARNING]
 > Un zéro en tête change la base : `010` vaut 8, et non 10. N'ajoutez jamais de zéros pour aligner des nombres décimaux.
@@ -549,25 +548,13 @@ printf("%d\n", somme == 0.3);   // Affiche 0 : la comparaison est fausse
 > [!TIP]
 > Privilégiez le type `double` pour les calculs numériques, à moins que des contraintes de mémoire, de performance ou de compatibilité matérielle ne justifient l'emploi d'un autre type.
 
-### 2.4 Choix d'un type
-
-Le choix d'un type dépend de la nature des données à représenter et des opérations à effectuer.
-
-| Donnée à représenter | Type suggéré |
-|---|---|
-| Nombre entier | `int` |
-| Nombre entier de grande magnitude | `long long` |
-| Nombre avec une partie fractionnaire | `double` |
-| Caractère | `char` |
-| État logique | `bool` |
-
-### 2.5 Représentation des types en mémoire
+### 2.4 Représentation des types en mémoire
 
 Toute valeur est finalement stockée en mémoire sous la forme d'une suite de bits. Cette section précise combien d'octets occupe chaque type, comment les bits d'un entier sont interprétés et dans quel ordre les octets d'une valeur sont rangés. Ces notions permettent de lire directement le contenu de la mémoire, par exemple dans le débogueur.
 
-#### 2.5.1 Taille des types
+#### 2.4.1 Taille des types
 
-La mémoire est organisée en octets de 8 bits, chacun possédant sa propre adresse. On dit alors que la mémoire est adressable par octet (byte-addressable), puisque l’octet constitue la plus petite unité de mémoire individuellement adressable. Un objet occupe un ou plusieurs octets consécutifs, dont le nombre dépend de son type et de l'implémentation du langage C.
+La mémoire est organisée en octets de 8 bits, chacun possédant sa propre adresse. On dit alors que la mémoire est **adressable par octet** (byte-addressable), puisque **l’octet constitue la plus petite unité de mémoire individuellement adressable**. Un objet occupe un ou plusieurs octets consécutifs, dont le nombre dépend de son type et de l'implémentation du langage C.
 
 Voici les tailles usuelles dans les environnements 64 bits utilisés dans ce cours :
 
@@ -581,7 +568,7 @@ Voici les tailles usuelles dans les environnements 64 bits utilisés dans ce cou
 | `float` | 4 octets | 4 octets |
 | `double` | 8 octets | 8 octets |
 
-L'opérateur `sizeof` permet de déterminer la taille d'un type ou d'un objet.
+L'opérateur `sizeof` permet de déterminer la taille d'un type ou d'un objet **mesurée en octets**.
 
 ```c
 int temp_celsius = -4;
@@ -597,17 +584,20 @@ Sur les plateformes utilisées dans le cours, ces deux expressions produisent le
 4
 ```
 
-#### 2.5.2 Représentation des entiers
+#### 2.4.2 Représentation des entiers
 
 Un entier non signé est stocké en **binaire** : chaque bit possède un poids qui est une puissance de 2. Sur un octet :
 
-| Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| Position | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Poids | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+| Puissance | $2^7$ | $2^6$ | $2^5$ | $2^4$ | $2^3$ | $2^2$ | $2^1$ | $2^0$ ||---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Poids | $128$ | $64$ | $32$ | $16$ | $8$ | $4$ | $2$ | $1$ |
 
-Par exemple, `00001101` vaut 8 + 4 + 1 = 13.
 
-Les entiers signés sont représentés en **complément à deux** : le bit de gauche reçoit un poids **négatif**, soit −128 sur un octet. Les autres poids sont inchangés.
+Par exemple, `00001101` vaut
+$$2^3 + 2^2 + 2^0 = 13$$
+
+Les entiers signés sont représentés en **complément à deux** : le bit de gauche reçoit un poids **négatif**, soit $-2^7=−128$ sur un octet. Les autres poids sont inchangés.
 
 | Bits | Comme `unsigned char` | Comme `signed char` |
 |---|---:|---:|
@@ -616,14 +606,18 @@ Les entiers signés sont représentés en **complément à deux** : le bit de ga
 | `10000000` | 128 | −128 |
 | `11111111` | 255 | −1 |
 
-Cette règle explique l'asymétrie des intervalles : [−128, 127] sur 8 bits, [−2³¹, 2³¹ − 1] pour un `int` de 32 bits. Pour obtenir la représentation de −x, on inverse tous les bits de x, puis on ajoute 1 : 5 = `00000101` donne `11111010`, puis `11111011` = −5.
+Par exemple, que vaut `10101010` ?
+
+$$-2^7+2^5+2^3+2^1=-128+32+8+2=-86$$
+
+**Activité.** Utilisez Memory Inspector pour observer que cela est bel et bien le cas.
 
 > [!IMPORTANT]
 > Une même suite de bits peut représenter des valeurs différentes. Pour interpréter le contenu de la mémoire, il faut connaître le **type** de l'objet.
 
 Comme les suites de bits sont longues, on les écrit en **hexadécimal** : chaque chiffre hexadécimal (`0` à `9`, puis `A` à `F`) représente 4 bits. Un octet s'écrit donc avec deux chiffres, par exemple `11111111` = `0xFF` et `11011100` = `0xDC`.
 
-#### 2.5.3 Ordre des octets
+#### 2.4.3 Ordre des octets
 
 Un `int` de 4 octets occupe 4 adresses consécutives. Les processeurs utilisés dans ce cours (x86-64 et ARM) rangent l'octet de **poids faible** à la plus petite adresse. On parle d'ordre **petit-boutiste** (*little-endian*).
 
@@ -635,7 +629,7 @@ int salaire = 1500;   // 1500 = 0x000005DC
 |---|---|---|---|---|
 | Octet | `dc` | `05` | `00` | `00` |
 
-C'est ce qu'affiche l'inspecteur de mémoire de VS Code (Memory Inspector). Pour retrouver la valeur `0x000005DC`, il faut donc lire les octets dans l'ordre inverse.
+C'est ce qu'affiche Memory Inspector. Pour retrouver la valeur `0x000005DC`, il faut donc lire les octets dans l'ordre inverse.
 
 <a id="expressions"></a>
 
@@ -1044,4 +1038,3 @@ Pour approfondir une règle précise, ces numéros renvoient à **ISO/IEC 9899:2
 | Appels, `sizeof`, conversions explicites et opérations multiplicatives | 6.5.2.2, 6.5.3.4, 6.5.4 et 6.5.5 |
 | Déclarations, définitions de fonctions et prétraitement | 6.7, 6.9.1 et 6.10 |
 | Sorties formatées | 7.21.6.1 et 7.21.6.3 |
-
