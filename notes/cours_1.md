@@ -27,32 +27,31 @@
       - [2.4.2 Représentation des entiers](#242-représentation-des-entiers)
       - [2.4.3 Ordre des octets](#243-ordre-des-octets)
   - [3. Expressions et conversions](#3-expressions-et-conversions)
-    - [3.1 Évaluation d’une expression arithmétique](#31-évaluation-dune-expression-arithmétique)
-    - [3.2 Conversions implicites et explicites](#32-conversions-implicites-et-explicites)
-    - [3.3 Dépassement de capacité](#33-dépassement-de-capacité)
-    - [3.4 Pour aller plus loin — Petits entiers et mélanges de signes](#34-pour-aller-plus-loin--petits-entiers-et-mélanges-de-signes)
+    - [3.1 Opérateurs usuels](#31-opérateurs-usuels)
+      - [3.1.1 Opérateurs arithmétiques](#311-opérateurs-arithmétiques)
+      - [3.1.2 Opérateurs de comparaison](#312-opérateurs-de-comparaison)
+      - [3.1.3 Opérateurs logiques](#313-opérateurs-logiques)
+      - [3.1.4 Opérateurs bit à bit et décalages](#314-opérateurs-bit-à-bit-et-décalages)
+      - [3.1.5 Affectation composée, incrémentation et décrémentation](#315-affectation-composée-incrémentation-et-décrémentation)
+      - [3.1.6 Priorité des opérateurs](#316-priorité-des-opérateurs)
+    - [3.2 Type du résultat d’une expression arithmétique](#32-type-du-résultat-dune-expression-arithmétique)
+    - [3.3 Conversions implicites et explicites](#33-conversions-implicites-et-explicites)
+    - [3.4 Dépassement de capacité](#34-dépassement-de-capacité)
+    - [3.5 Conversions implicites des entiers et risques de perte d'information](#35-conversions-implicites-des-entiers-et-risques-de-perte-dinformation)
+      - [Promotions entières et perte d'information](#promotions-entières-et-perte-dinformation)
+      - [Mélanges de types signés et non signés](#mélanges-de-types-signés-et-non-signés)
+      - [Avertissements du compilateur](#avertissements-du-compilateur)
   - [4. Entrées, sorties et valeur de retour](#4-entrées-sorties-et-valeur-de-retour)
   - [5. Constantes et prétraitement](#5-constantes-et-prétraitement)
-  - [6. Fonctions et modules](#6-fonctions-et-modules)
+  - [6. Introduction aux fonctions et aux modules](#6-introduction-aux-fonctions-et-aux-modules)
     - [6.1 Le contrat d’une fonction](#61-le-contrat-dune-fonction)
-    - [6.2 Exemple complet en trois fichiers](#62-exemple-complet-en-trois-fichiers)
-    - [6.3 Arguments, paramètres et passage par valeur](#63-arguments-paramètres-et-passage-par-valeur)
+    - [6.2 Arguments, paramètres et passage par valeur](#62-arguments-paramètres-et-passage-par-valeur)
+    - [6.3 Valeur de retour](#63-valeur-de-retour)
+    - [6.4 Exemple complet](#64-exemple-complet)
   - [7. Compilation et diagnostic](#7-compilation-et-diagnostic)
     - [7.1 Du texte à l’exécutable](#71-du-texte-à-lexécutable)
     - [7.2 Étapes de construction et fichiers intermédiaires](#72-étapes-de-construction-et-fichiers-intermédiaires)
     - [7.3 Diagnostic des erreurs courantes](#73-diagnostic-des-erreurs-courantes)
-    - [7.4 Utilisation du débogueur](#74-utilisation-du-débogueur)
-  - [8. Exercices de compréhension](#8-exercices-de-compréhension)
-    - [8.1 Lire la mémoire](#81-lire-la-mémoire)
-    - [8.2 Retrouver la fraction perdue](#82-retrouver-la-fraction-perdue)
-    - [8.3 Choisir des données de test](#83-choisir-des-données-de-test)
-    - [8.4 Prévoir un dépassement](#84-prévoir-un-dépassement)
-    - [8.5 Distinguer substitution et calcul](#85-distinguer-substitution-et-calcul)
-    - [8.6 Raisonner sur un appel](#86-raisonner-sur-un-appel)
-    - [8.7 Localiser une erreur de construction](#87-localiser-une-erreur-de-construction)
-    - [8.8 Concevoir une fonction moyenne](#88-concevoir-une-fonction-moyenne)
-  - [Corrigé raisonné](#corrigé-raisonné)
-  - [Repères dans la norme C17](#repères-dans-la-norme-c17)
 
 <a id="variables"></a>
 
@@ -246,7 +245,7 @@ flowchart TD
     C --> N["long double"]
 ```
 
-Nous nous intéressons pour l'instant aux types arithmétiques. Les autres types seront abordés ultérieurement.
+Nous nous intéressons pour l'instant aux types arithmétiques. Les autres types seront abordés plus tard.
 
 ### 2.3 Types arithmétiques
 
@@ -301,7 +300,7 @@ Les mots-clés `signed` et `unsigned` sont des **spécificateurs de type** qui p
 > Le type `char` constitue un cas particulier : son caractère signé ou non signé dépend de l'implémentation.
 
 > [!WARNING]
-> Préférez `int` par défaut, même pour une grandeur qui ne peut pas être négative. Une soustraction non signée dont le résultat mathématique serait négatif « fait le tour » de l'intervalle : `3u - 5u` vaut 4 294 967 294. Les mélanges de types signés et non signés réservent aussi des surprises (voir la section 3.4). Réservez les types non signés à la manipulation de bits.
+> Préférez `int` par défaut, même pour une grandeur qui ne peut pas être négative. Une soustraction non signée dont le résultat mathématique serait négatif « fait le tour » de l'intervalle : `3u - 5u` vaut 4 294 967 294. Les mélanges de types signés et non signés réservent aussi des surprises (voir la section 3.5). Réservez les types non signés à la manipulation de bits.
 
 #### 2.3.2 Constantes entières
 
@@ -398,7 +397,7 @@ Puisque les constantes caractères sont de type entier, il est possible d'effect
 > [!WARNING]
 > - En pratique, on privilégie les fonctions `tolower` et `toupper` de `<ctype.h>` pour changer la casse d'un caractère.
 > - Ne confondez pas le caractère `'7'`, dont le code ASCII est 55, et l'entier `7`.
-> - Les guillemets simples délimitent une constante caractère (`'A'`), tandis que les guillemets doubles délimitent une **chaîne de caractères** (`"A"`). Nous couvrirons ces dernières ultérieurement.
+> - Les guillemets simples délimitent une constante caractère (`'A'`), tandis que les guillemets doubles délimitent une **chaîne de caractères** (`"A"`). Nous couvrirons les chaînes de caractères plus tard.
 
 #### 2.3.4 Séquences d'échappement
 
@@ -459,14 +458,14 @@ Inversement, toute valeur numérique peut servir de condition : `0` est faux, et
 
 #### 2.3.6 Types à virgule flottante
 
-Les types à virgule flottante (*floating-point types*) permettent de représenter des nombres pouvant comporter une partie fractionnaire. Ils sont notamment utilisés pour représenter des grandeurs physiques telles que la tension, la température, la vitesse ou la résistance électrique.
+Les types à virgule flottante (*floating point*) permettent de représenter des nombres pouvant comporter une partie fractionnaire. Ils sont notamment utilisés pour représenter des grandeurs physiques telles que la tension, la température, la vitesse ou la résistance électrique.
 
 Le langage C propose trois types à virgule flottante :
 
 | Type | Description | Chiffres significatifs usuels | Valeur maximale usuelle |
 |---|---|---:|---:|
-| `float` | Simple précision | Environ 7 | 3,4 × 10³⁸ |
-| `double` | Double précision | Environ 15 à 16 | 1,8 × 10³⁰⁸ |
+| `float` | Simple précision | Environ 6 | 3,4 × 10³⁸ |
+| `double` | Double précision | Environ 15 | 1,8 × 10³⁰⁸ |
 | `long double` | Précision étendue ou double | Dépend de l'implémentation | Dépend de l'implémentation |
 
 Ces types se distinguent par deux propriétés :
@@ -542,7 +541,12 @@ printf("%d\n", somme == 0.3);   // Affiche 0 : la comparaison est fausse
 > Ne comparez pas deux nombres à virgule flottante avec `==`. Vérifiez plutôt que leur écart, en valeur absolue (`fabs`, de `<math.h>`), est inférieur à une tolérance adaptée au problème (ex: `1e-9`) :
 >
 > ```c
-> if (fabs(somme - 0.3) < 1e-9)
+> if (fabs(somme - 0.3) < 1e-9) {...}
+> ```
+> Ou encore mieux avec des constantes symboliques :
+>
+> ```c
+> if (fabs(somme - SOMME_ATTENDUE) < EPSILON) {...}
 > ```
 
 > [!TIP]
@@ -568,7 +572,7 @@ Voici les tailles usuelles dans les environnements 64 bits utilisés dans ce cou
 | `float` | 4 octets | 4 octets |
 | `double` | 8 octets | 8 octets |
 
-L'opérateur `sizeof` permet de déterminer la taille d'un type ou d'un objet **mesurée en octets**.
+L'opérateur `sizeof` permet de déterminer la taille d'un type ou d'un objet **mesurée en octets**. Le résultat est de type `size_t`, un type entier non signé défini dans `<stddef.h>` (et repris par `<stdio.h>`), qui s'affiche avec `%zu` (voir la section 4).
 
 ```c
 int temp_celsius = -4;
@@ -597,7 +601,7 @@ Un entier non signé est stocké en **binaire** : chaque bit possède un poids q
 Par exemple, `00001101` vaut
 $$2^3 + 2^2 + 2^0 = 13$$
 
-Les entiers signés sont représentés en **complément à deux** : le bit de gauche reçoit un poids **négatif**, soit $-2^7=−128$ sur un octet. Les autres poids sont inchangés.
+Les entiers signés sont représentés en **complément à deux** : le bit de gauche reçoit un poids **négatif**, soit $-2^7=−128$ sur un octet. Les autres valeurs demeurent inchangées.
 
 | Bits | Comme `unsigned char` | Comme `signed char` |
 |---|---:|---:|
@@ -629,53 +633,181 @@ int salaire = 1500;   // 1500 = 0x000005DC
 |---|---|---|---|---|
 | Octet | `dc` | `05` | `00` | `00` |
 
-C'est ce qu'affiche Memory Inspector. Pour retrouver la valeur `0x000005DC`, il faut donc lire les octets dans l'ordre inverse.
+C'est ce qu'affiche Memory Inspector. Pour retrouver la valeur `0x000005DC`, il faut donc lire les octets dans l'ordre inverse ou, mieux encore, cliquer sur ⚙️ changer **MAUs per Group** de 1 à 4 pour regrouper les $4 \times 8 = 32$ bits d'un `int`.
 
 <a id="expressions"></a>
 
 ## 3. Expressions et conversions
 
-Les variables servent à effectuer des calculs, qui s’écrivent sous forme d’expressions. Cette section définit ce qu’est une expression et une conversion, puis explique comment le type des opérandes détermine le résultat d’un calcul, quand une valeur change de type et pourquoi un calcul peut dépasser la capacité de son type.
+Une **expression** est une combinaison de valeurs (constantes, variables, appels de fonction) et d’**opérateurs** qui **produit une valeur** d’un type donné.
 
-Une **expression** est une combinaison de valeurs (constantes, variables, appels de fonction) et d’**opérateurs** qui produit une **valeur** d’un **type** donné. Une constante ou une variable seule constitue déjà une expression.
-
-| Code | Expression ? | Explication |
-|---|---|---|
-| `42` | Oui | Constante : vaut 42, de type `int`. |
-| `temp_celsius` | Oui | Variable : vaut son contenu, de type `int`. |
-| `temp_celsius * 2 + 1` | Oui | Calcul : vaut un `int`. |
-| `x = 5` | Oui | Affectation : vaut la valeur affectée, soit 5. |
-| `int x` | Non | Déclaration : introduit un nom sans produire de valeur. |
-| `x = 5;` | Non | Instruction : une expression suivie d’un point-virgule. |
-| `#define PI 3.14159` | Non | Directive : traitée par le préprocesseur avant la compilation. |
-
-Une **conversion** change le type d’une valeur, ce qui peut modifier cette valeur. Elle est **implicite** lorsque le langage l’effectue automatiquement, et **explicite** lorsque le programmeur l’écrit en plaçant le type voulu entre parenthèses devant l’expression. On parle alors de *cast* :
+Une **conversion** change le type d’une valeur, ce qui peut la modifier. Elle est **implicite** lorsque le langage l’effectue automatiquement, et **explicite** lorsque le programmeur l’écrit en plaçant le type voulu entre parenthèses devant l’expression. On parle alors de *cast* :
 
 ```c
-double d = 7;               // Implicite : l’int 7 devient le double 7.0
-int i = 3.9;                // Implicite : la fraction est perdue, i vaut 3
-double r = (double)7 / 2;   // Explicite : 7.0 / 2 vaut 3.5
+double x = 7;               // Implicite : l’int 7 devient le double 7.0
+int y = 3.9;                // Implicite : la fraction est perdue, y vaut 3
+double z = (double)7 / 2;   // Explicite : 7.0 / 2 vaut 3.5
 ```
 
-### 3.1 Évaluation d’une expression arithmétique
+### 3.1 Opérateurs usuels
 
-Les **opérandes** sont les éléments sur lesquels agit un opérateur, et leur type détermine celui du résultat. Dans `5 / 2`, les deux opérandes ont le type `int`. Le quotient entier vaut 2. En C17, la division entière tronque vers zéro, donc `-5 / 2` vaut −2.
+Un **opérateur** agit sur un ou deux opérandes pour produire une valeur. Les sous-sections suivantes présentent les opérateurs usuels, regroupés par famille.
 
-| Expression | Type du résultat | Valeur | Explication |
-|---|---|---:|---|
-| `5 / 2` | `int` | 2 | Division entière |
-| `5 % 2` | `int` | 1 | Reste de la division entière |
-| `5 / 2.0` | `double` | 2,5 | Le second opérande entraîne la conversion du premier. |
-| `(double)5 / 2` | `double` | 2,5 | La conversion explicite précède la division. |
-| `(double)(5 / 2)` | `double` | 2,0 | Les parenthèses imposent la division entière en premier. |
-| `5 + 2 * 3` | `int` | 11 | La multiplication a priorité sur l’addition. |
-| `(5 + 2) * 3` | `int` | 21 | Les parenthèses regroupent l’addition. |
+#### 3.1.1 Opérateurs arithmétiques
 
-Pour élever un nombre au carré, écrivez `x * x`. L’opérateur `^` effectue un OU exclusif bit à bit. Ainsi, `5 ^ 2` donne 7, car les bits `101` et `010` diffèrent aux trois positions.
+| Opérateur | Signification | Exemple | Résultat |
+|---|---|---|---:|
+| `+` | Addition | `7 + 2` | 9 |
+| `-` | Soustraction (ou opposé : `-x`) | `7 - 2` | 5 |
+| `*` | Multiplication | `7 * 2` | 14 |
+| `/` | Division | `7 / 2` | 3 |
+| `%` | Reste de la division entière (modulo) | `7 % 2` | 1 |
 
-### 3.2 Conversions implicites et explicites
+La division de deux entiers donne un quotient entier (section 3.2). L’opérateur `%` n’accepte que des opérandes entiers.
 
-L’exemple suivant enchaîne deux conversions implicites :
+> [!WARNING]
+> Le C ne possède pas d’opérateur de puissance : `^` est le OU exclusif bit à bit (section 3.1.4). Pour un carré, écrivez `x * x`.
+
+#### 3.1.2 Opérateurs de comparaison
+
+| Opérateur | Signification | Exemple | Résultat |
+|---|---|---|---:|
+| `==` | Égal à | `7 == 2` | 0 |
+| `!=` | Différent de | `7 != 2` | 1 |
+| `<` | Inférieur à | `7 < 2` | 0 |
+| `<=` | Inférieur ou égal à | `7 <= 7` | 1 |
+| `>` | Supérieur à | `7 > 2` | 1 |
+| `>=` | Supérieur ou égal à | `2 >= 7` | 0 |
+
+Une comparaison produit l’`int` **1** si elle est vraie et **0** si elle est fausse.
+
+> [!ERROR]
+> Ne confondez pas l’affectation `=` et la comparaison `==`. La condition `if (x = 0)` affecte 0 à `x`, puis la teste : elle est toujours fausse.
+
+#### 3.1.3 Opérateurs logiques
+
+Les opérateurs logiques combinent des conditions. Rappelons que toute valeur non nulle est considérée comme vraie (section 2.3.5).
+
+| Opérateur | Nom | Vrai lorsque… |
+|---|---|---|
+| `&&` | ET logique | les deux opérandes sont vrais. |
+| `\|\|` | OU logique | au moins un opérande est vrai. |
+| `!` | NON logique | l’opérande est faux. |
+
+Table de vérité, où 0 signifie faux et 1 signifie vrai :
+
+| `a` | `b` | `a && b` | `a \|\| b` | `!a` |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 |
+
+```c
+bool temp_dans_plage = (temp_celsius >= 0) && (temp_celsius <= 100);
+```
+
+Les opérateurs `&&` et `||` évaluent leur opérande de gauche en premier et s’arrêtent dès que le résultat est connu. C’est l’**évaluation en court-circuit**. Dans `(nombre != 0) && (10 / nombre > 2)`, la division n’est jamais effectuée lorsque `nombre` vaut 0.
+
+> [!NOTE]
+> Il n’existe pas de OU exclusif logique en C. Pour deux conditions, `(a != 0) != (b != 0)` joue ce rôle.
+
+#### 3.1.4 Opérateurs bit à bit et décalages
+
+Les opérateurs bit à bit appliquent une opération logique à **chaque bit** de leurs opérandes entiers, indépendamment des autres bits.
+
+| Opérateur | Nom | Exemple sur 4 bits | Résultat |
+|---|---|---|---|
+| `&` | ET bit à bit | `0101 & 0011` | `0001` |
+| `\|` | OU bit à bit | `0101 \| 0011` | `0111` |
+| `^` | OU exclusif (XOR) | `0101 ^ 0011` | `0110` |
+| `~` | Complément (inverse chaque bit) | `~0101` | `1010` |
+| `<<` | Décalage à gauche | `0101 << 1` | `1010` |
+| `>>` | Décalage à droite | `0101 >> 1` | `0010` |
+
+Table de vérité, appliquée à chaque paire de bits :
+
+| `a` | `b` | `a & b` | `a \| b` | `a ^ b` | `~a` |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
+
+Le **OU exclusif** vaut 1 lorsque les deux bits sont **différents**. Ainsi, `5 ^ 3` vaut 6, car `0101 ^ 0011` donne `0110`.
+
+Un décalage de `n` positions vers la gauche multiplie un entier non signé par 2ⁿ. Un décalage vers la droite le divise par 2ⁿ, en éliminant les bits sortants : `5u << 1` vaut 10 et `5u >> 1` vaut 2. L’expression `1u << n` produit un entier dont seul le bit `n` vaut 1, ce qui sert à construire des **masques** :
+
+```c
+unsigned int etat = 0x0Cu;                    // 1100
+bool bit_2_actif = (etat & (1u << 2)) != 0;   // 1 : le bit 2 vaut 1
+```
+
+> [!WARNING]
+> Ne confondez pas `&` et `&&`, ni `|` et `||`. Réservez les opérateurs bit à bit et les décalages aux types **non signés** : décaler une valeur négative, ou décaler d’un nombre de positions négatif ou supérieur ou égal à la largeur du type, donne un résultat indéfini ou dépendant de l’implémentation.
+
+#### 3.1.5 Affectation composée, incrémentation et décrémentation
+
+Une **affectation composée** combine une opération et une affectation. `x += 3` équivaut à `x = x + 3`. Les formes `-=`, `*=`, `/=`, `%=`, `&=`, `|=`, `^=`, `<<=` et `>>=` suivent le même principe.
+
+Les opérateurs `++` et `--` ajoutent ou retirent 1 à une variable. En **préfixe** (`++x`), l’expression vaut la nouvelle valeur. En **suffixe** (`x++`), elle vaut l’ancienne valeur.
+
+```c
+int compteur = 5;
+int a = compteur++;   // a vaut 5, puis compteur vaut 6
+int b = ++compteur;   // compteur vaut 7, puis b vaut 7
+```
+
+> [!TIP]
+> Utilisez `++` et `--` seuls sur leur ligne (`compteur++;`). Modifier une variable et la lire ailleurs dans la même expression, comme dans `i = i++ + 1;`, entraîne un comportement indéfini.
+
+#### 3.1.6 Priorité des opérateurs
+
+Lorsqu’une expression contient plusieurs opérateurs, la **priorité** détermine l’ordre des opérations. Du plus prioritaire au moins prioritaire :
+
+| Priorité | Opérateurs |
+|---:|---|
+| 1 | `x++` `x--` (suffixes), appel de fonction `f()` |
+| 2 | `++x` `--x` `-x` `!` `~` `(type)` `sizeof` `&` (adresse) |
+| 3 | `*` `/` `%` |
+| 4 | `+` `-` |
+| 5 | `<<` `>>` |
+| 6 | `<` `<=` `>` `>=` |
+| 7 | `==` `!=` |
+| 8 | `&` |
+| 9 | `^` |
+| 10 | `\|` |
+| 11 | `&&` |
+| 12 | `\|\|` |
+| 13 | `? :` (opérateur conditionnel : `c ? a : b` vaut `a` si `c` est vrai, sinon `b`) |
+| 14 | `=` `+=` `-=` et les autres affectations |
+
+À priorité égale, l’évaluation se fait de gauche à droite, sauf pour les niveaux 2, 13 et 14 (de droite à gauche). Ainsi, `10 - 4 - 3` vaut 3, et `a = b = 0` affecte 0 à `b`, puis à `a`.
+
+> [!TIP]
+> En cas de doute, ajoutez des parenthèses. Elles sont indispensables avec les opérateurs bit à bit, dont la priorité est plus faible que celle des comparaisons : `x & 1 == 0` est interprété comme `x & (1 == 0)`. Écrivez `(x & 1) == 0`.
+
+### 3.2 Type du résultat d’une expression arithmétique
+
+Les **opérandes** sont les éléments sur lesquels agit un opérateur, et leur type détermine celui du résultat. Lorsque les deux opérandes ont le même type, le calcul s’effectue dans ce type. Dans `5 / 2`, les deux opérandes sont des `int` : le quotient est un `int` qui vaut 2, car **la division entière tronque vers zéro**.
+
+Lorsque les opérandes ont des types différents, l’opérande dont le type est le moins étendu est d’abord converti implicitement vers le type de l’autre. Par exemple, un `int` combiné à un `double` devient un `double`. Ces règles portent le nom de **conversions arithmétiques usuelles**.
+
+| Expression | Types des opérandes | Type du résultat | Valeur |
+|---|---|---|---:|
+| `5 / 2` | `int` et `int` | `int` | 2 |
+| `-5 / 2` | `int` et `int` | `int` | −2 |
+| `5 % 2` | `int` et `int` | `int` | 1 |
+| `5 / 2.0` | `int` et `double` | `double` | 2,5 |
+| `5.0 / 2` | `double` et `int` | `double` | 2,5 |
+| `5 / 2.0F` | `int` et `float` | `float` | 2,5 |
+
+> [!WARNING]
+> La conversion s’applique opération par opération, et non à l’expression entière. Dans `1 / 2 * 4.0`, la division `1 / 2` est effectuée en premier, entre deux `int`, et vaut 0. Le résultat est donc 0,0, et non 2,0.
+
+### 3.3 Conversions implicites et explicites
+
+Une conversion implicite se produit aussi lors d’une initialisation ou d’une affectation, lorsque la valeur doit prendre le type de la variable. L’exemple suivant enchaîne deux conversions implicites :
 
 ```c
 int x = 2.9;
@@ -686,19 +818,35 @@ double y = x * x;
 2. Les deux opérandes de `x * x` ont le type `int`. Leur produit vaut 4.
 3. La conversion en `double` donne 4,0. La fraction perdue à la première ligne est irrécupérable.
 
-La conversion d’un flottant fini vers un entier tronque vers zéro **si la partie entière est représentable**. Sinon, le comportement est indéfini. Un *cast* exprime une conversion voulue sans en vérifier la validité.
+La conversion d’un flottant fini vers un entier tronque vers zéro **si la partie entière est représentable**. Sinon, le comportement est indéfini.
 
-**Application à un capteur.** Dans un modèle linéaire où les codes 0 et 4 095 correspondent à 0 V et 3,3 V, une lecture de 2 048 devrait donner environ 1,65 V.
+Une conversion **explicite**, ou *cast*, impose le type d’une valeur. Elle prend la forme générale suivante :
 
-```c
-int lecture = 2048;
-double a = (lecture / 4095) * 3.3;
-double b = 3.3 * lecture / 4095;
+```text
+(type) expression
 ```
 
-Pour `a`, le quotient entier vaut zéro. Toutes les lectures de 0 à 4 094 produisent donc la même tension. Pour `b`, le produit fait intervenir un `double` dès le départ. Le quotient vaut environ 1,6504 V. Tester uniquement les deux extrémités du capteur laisserait passer l’erreur.
+Le *cast* s’applique uniquement à l’opérande qui le suit immédiatement, et il est effectué avant les opérations arithmétiques (section 3.1.6). Il exprime une conversion voulue, sans en vérifier la validité.
 
-### 3.3 Dépassement de capacité
+| Expression | Valeur | Explication |
+|---|---:|---|
+| `(double)5 / 2` | 2,5 | `5` est converti en `double` avant la division. |
+| `(double)(5 / 2)` | 2,0 | Les parenthèses imposent d’abord la division entière. La conversion arrive trop tard. |
+
+Le *cast* sert surtout à imposer le type d’un calcul :
+
+```c
+int somme_notes = 17;
+int nombre_notes = 2;
+
+double moyenne_1 = somme_notes / nombre_notes;           // 8.0 : division entière, puis conversion
+double moyenne_2 = (double)somme_notes / nombre_notes;   // 8.5 : conversion, puis division réelle
+int tension_v = (int)3.79;                               // 3 : troncature voulue et explicite
+```
+
+Pour `moyenne_2`, `somme_notes` devient le `double` 17,0. La division fait alors intervenir un `double`, et `nombre_notes` est converti implicitement à son tour. Dans la dernière ligne, le *cast* ne change pas le résultat, mais il indique au lecteur et au compilateur que la perte de la fraction est voulue.
+
+### 3.4 Dépassement de capacité
 
 Sur un poste où `INT_MAX` vaut 2 147 483 647, le carré de 50 000 vaut mathématiquement 2 500 000 000. Examinez séparément les deux écritures.
 
@@ -710,11 +858,11 @@ long long b = (long long)n * n;
 
 Dans la ligne commentée, le produit de deux `int` doit déjà tenir dans un `int`. Le dépassement signé entraîne un **comportement indéfini**. Le langage ne garantit alors ni résultat particulier ni arrêt du programme. Dans la seconde écriture, le premier opérande devient un `long long`. Les règles de conversion amènent le second au même type avant la multiplication.
 
-L’arithmétique non signée suit une autre règle. Si la valeur maximale est `UINT_MAX`, le calcul se fait modulo `UINT_MAX + 1` au sens mathématique. Par exemple, `0u - 1u` donne `UINT_MAX`. Un compteur non signé peut donc passer de zéro à une très grande valeur.
+L’arithmétique non signée suit une autre règle. Si la valeur maximale est `UINT_MAX`, le calcul se fait modulo `UINT_MAX + 1` au sens mathématique. Par exemple, `0u - 1u` donne `UINT_MAX`. Un compteur non signé peut donc passer de zéro à une très grande valeur et inversement.
 
-### 3.4 Pour aller plus loin — Petits entiers et mélanges de signes
+### 3.5 Conversions implicites des entiers et risques de perte d'information
 
-Dans les calculs usuels, un `char` ou un `short` subit d’abord une **promotion entière** vers `int` si ce dernier accepte toutes ses valeurs, sinon vers `unsigned int`. Sur les postes du cours, deux `unsigned char` peuvent donc produire un résultat de type `int`.
+Dans les calculs usuels, les types entiers de rang inférieur à `int`, comme `char` et `short`, subissent une **promotion entière** vers `int` ou `unsigned int`. Le type utilisé pour effectuer un calcul peut donc différer de celui utilisé pour stocker son résultat.
 
 ```c
 unsigned char a = 250;
@@ -723,9 +871,81 @@ int somme = a + b;             // 260
 unsigned char copie = somme;   // 4 sur huit bits
 ```
 
-Le calcul donne bien 260. La réduction modulo 256 survient en copiant le résultat dans `copie`. Cette distinction entre le type du calcul et celui du stockage permet de localiser la perte d’information.
+Le calcul donne bien 260. La perte d'information survient lors du stockage du résultat dans `copie`.
 
-Autre piège, `-1 < 1u` est faux. Pour cette comparaison entre `int` et `unsigned int`, la valeur −1 devient `UINT_MAX`. Quand le compilateur signale une comparaison entre nombres signés et non signés, vérifiez si des valeurs négatives ont un sens avant de changer les types.
+Le mélange de types signés et non signés peut également entraîner des résultats inattendus. Par exemple, `-1 < 1u` est faux.
+
+**Bonnes pratiques**
+
+- Éviter de mélanger les types signés et non signés dans une même expression.
+- Choisir les types en fonction de l'ensemble des valeurs qu'ils devront représenter.
+- Vérifier les limites du type de destination avant d'y stocker un résultat (`limits.h` et `float.h`).
+- Porter une attention particulière aux avertissements du compilateur ().
+
+<details>
+<summary><strong>Cliquez ici pour une explication détaillée</strong></summary>
+
+#### Promotions entières et perte d'information
+
+Un `char` ou un `short` subit une promotion entière vers `int` si ce dernier peut représenter toutes ses valeurs, sinon vers `unsigned int`.
+
+```
+1. Promotion entière de unsigned chars (8 bits) vers int (32 bits)
+
+   unsigned char a                                     11111010  (250)
+   unsigned char b                                     00001010  (10)
+                                                           │
+                                                           ▼
+   int a                    00000000 00000000 00000000 11111010
+   int b                    00000000 00000000 00000000 00001010
+
+2. Addition effectuée sur des int (32 bits)
+
+                            00000000 00000000 00000000 11111010
+                          + 00000000 00000000 00000000 00001010
+                            ───────────────────────────────────
+   int somme                00000000 00000000 00000001 00000100  (260)
+
+3. Conversion vers unsigned char (32 bits → 8 bits)
+
+                            00000000 00000000 00000001 00000100
+                            └───────────┬────────────┘ └───┬──┘
+                                    bits éliminés     bits conservés
+                                                           │
+                                                           ▼
+   unsigned char copie                                 00000100  (4)
+```
+
+La conservation des huit bits de poids faible équivaut à une réduction modulo 256, soit 260 % 256 = 4.
+
+Les constantes de `<limits.h>`, comme `UCHAR_MAX`, permettent de vérifier qu'une valeur est représentable dans le type de destination. Une conversion explicite (*cast*) ne prévient pas la perte d'information, mais signale que la conversion est volontaire.
+
+#### Mélanges de types signés et non signés
+
+Lorsqu'une opération implique des types différents, les **conversions arithmétiques usuelles** permettent de déterminer un type commun.
+
+Lorsque deux types entiers de même rang ne diffèrent que par leur signe, l'opérande signé est converti vers le type non signé.
+
+```c
+-1 < 1u   // Faux !
+```
+
+Dans cet exemple, la valeur −1, de type `int`, est convertie en `unsigned int` et devient `UINT_MAX` avant la comparaison.
+
+Lorsqu'un avertissement signale un mélange de types signés et non signés, il faut déterminer si les valeurs négatives ont un sens dans le contexte du problème avant de modifier les types.
+
+#### Avertissements du compilateur
+
+GCC propose notamment les options suivantes :
+
+| Option | Description |
+|---|---|
+| `-Wconversion` | Conversions implicites susceptibles de modifier une valeur. |
+| `-Wsign-conversion` | Conversions implicites susceptibles de modifier le signe d'une valeur. |
+| `-Wsign-compare` | Comparaisons problématiques entre entiers signés et non signés. |
+
+</details>
+
 
 <a id="affichage"></a>
 
@@ -746,7 +966,7 @@ int main(void)
 }
 ```
 
-Le premier `%d` correspond à `nombre`, le second à `nombre * nombre`. La séquence `\n` indique un changement de ligne. Le programme affiche `Le carre de 5 est 25.` Le code de retour peut être consulté immédiatement après l’exécution avec `$LASTEXITCODE` dans PowerShell ou `echo $?` dans Bash et Zsh.
+Le premier `%d` correspond à `nombre`, le second à `nombre * nombre`. La séquence `\n` indique un changement de ligne. Le programme affiche `Le carre de 5 est 25.`
 
 | Format de `printf` | Argument usuel | Exemple |
 |---|---|---|
@@ -759,28 +979,62 @@ Le premier `%d` correspond à `nombre`, le second à `nombre * nombre`. La séqu
 | `%s` | Chaîne de caractères | `printf("%s", "volts");` |
 | `%%` | Aucun argument supplémentaire | `printf("100 %%");` |
 
-Les arguments de type `float` deviennent des `double` lorsqu’on les transmet dans la partie variable de `printf`. Le format décrit comment lire l’argument reçu. Ainsi, `printf("%f", 5);` a un comportement indéfini. Écrivez `printf("%f", 5.0);` pour fournir le type attendu.
+Un format a la forme générale suivante, où les parties entre crochets sont facultatives :
 
-La fonction `scanf` lit des valeurs saisies au clavier. Elle reçoit l’**adresse** de chaque variable à remplir, d’où l’opérateur `&` :
+```
+%[-][largeur][.précision][longueur]conversion
+```
+
+- **-** : aligne l’affichage à gauche dans la largeur ; `printf("[%-5d]", 42);` affiche `[42   ]`.
+- **largeur** : nombre *minimal* de caractères affichés, complété par des espaces à gauche (alignement à droite par défaut) ; `printf("[%5d]", 42);` affiche `[   42]`.
+- **précision** : pour `%f`, nombre de chiffres après la virgule, avec arrondi ; `printf("%.2f", 2.5);` affiche `2.50`. Sans précision, `%f` affiche six décimales (`2.500000`).
+- **longueur** : taille de l’argument, par exemple `l` dans `%ld`, `ll` dans `%lld` ou `z` dans `%zu`.
+- **conversion** : type de l’argument et manière de l’afficher, par exemple `d`, `u`, `f`, `c` ou `s`.
+
+Dans le tableau suivant, l’affichage est encadré de crochets pour rendre les espaces visibles :
+
+| Format | Argument | Affichage | Interprétation |
+|---|---|---|---|
+| `%d` | `-4` | `[-4]` | Un `int` en décimal |
+| `%5d` | `42` | `[   42]` | Un `int` sur au moins 5 caractères, aligné à droite |
+| `%-5d` | `42` | `[42   ]` | Un `int` sur au moins 5 caractères, aligné à gauche |
+| `%u` | `42u` | `[42]` | Un `unsigned int` en décimal |
+| `%ld` | `123456L` | `[123456]` | Un `long` en décimal |
+| `%zu` | `sizeof(int)` | `[4]` | Un `size_t` en décimal |
+| `%f` | `3.14159` | `[3.141590]` | Un `double` avec six décimales |
+| `%.2f` | `3.14159` | `[3.14]` | Un `double` arrondi à deux décimales |
+| `%.0f` | `2.7` | `[3]` | Un `double` arrondi à l’entier, sans virgule |
+| `%8.3f` | `3.14159` | `[   3.142]` | Un `double` à trois décimales, sur au moins 8 caractères |
+| `%c` | `'A'` | `[A]` | Un caractère |
+| `%6s` | `"volt"` | `[  volt]` | Une chaîne sur au moins 6 caractères, alignée à droite |
+| `%-6s` | `"volt"` | `[volt  ]` | Une chaîne sur au moins 6 caractères, alignée à gauche |
+
+**Pour `printf`, `%f` et `%lf` sont équivalents** : un argument `float` est automatiquement converti en `double` avant d’être transmis. En revanche, un entier n’est pas converti en `double` : le format indique seulement à `printf` comment interpréter l’argument reçu. Ainsi, `printf("%f", 5);` a un comportement indéfini. Écrivez `printf("%f", 5.0);` pour fournir le type attendu.
+
+La fonction **`scanf` lit des valeurs saisies au clavier**. Elle reçoit l’**adresse** de chaque variable dans laquelle elle doit stocker une valeur. Cette adresse est obtenue à l’aide de l’opérateur `&` : par exemple, `&x` désigne l’adresse mémoire de la variable `x`. :
 
 ```c
-int nombre = 0;
-double tension_v = 0.0;
+// Saisir un entier signé
+int nb_composants = 0;
+printf("Saissez le nombre de composants: ");
+scanf("%d", &nb_composants);
 
-scanf("%d", &nombre);
+// Saisir un nombre à virgule en double précision
+double tension_v = 0.0;
+printf("Saisissez une tension en volts: ");
 scanf("%lf", &tension_v);
 ```
 
 > [!WARNING]
-> Avec `scanf`, le format d’un `double` est `%lf`, et non `%f`, qui est réservé aux `float`. Cette asymétrie avec `printf` est une source d’erreurs fréquente. Un `&` oublié entraîne lui aussi un comportement indéfini que `gcc` le signale par un avertissement.
+> Contrairement à `printf`, pour lequel `%f` et `%lf` sont équivalents, scanf distingue les types float (`%f`) et double (`%lf`). Cette distinction s'explique par le fait que scanf reçoit l'adresse de la variable à modifier plutôt que sa valeur. L'utilisation d'un spécificateur de format incompatible ou l'oubli de l'opérateur `&` devant une variable scalaire entraîne un comportement indéfini. Le compilateur peut généralement détecter ces erreurs et émettre un avertissement.
 
-**Caractère, nombre ou chaîne.** En C, `’5’` est une constante de caractère de type `int`. Sa valeur est le code du caractère, soit 53 en ASCII. `5` est le nombre cinq. `"5"` est un tableau de deux `char`, le caractère `’5’` puis le caractère nul `’\0’` qui marque la fin de la chaîne. C’est pourquoi `sizeof("5")` vaut 2.
+**Caractère, nombre ou chaîne.** En C, `'5'` est une constante de caractère de type `int`. Sa valeur est le code du caractère, soit 53 en ASCII. `5` est le nombre cinq. `"5"` est un tableau de deux `char`, le caractère `'5'` puis le caractère nul `'\0'` qui marque la fin de la chaîne. C’est pourquoi `sizeof("5")` vaut 2.
 
 <a id="constantes"></a>
 
 ## 5. Constantes et prétraitement
 
-Le **préprocesseur** transforme le texte du code source avant la compilation : il traite les **directives**, qui commencent par `#` (`#include`, `#define`), et retire les commentaires. Cette section compare trois façons d’écrire une valeur qui ne change pas pendant l’exécution (constante littérale, macro et objet `const`), montre le piège de la substitution textuelle des macros et présente les commentaires.
+Le **préprocesseur** transforme le texte du code source avant la compilation : il traite les **directives**, qui commencent par `#` (`#include`, `#define`, `#ifndef`, etc.), et **retire les commentaires**. Cette section compare trois façons d’écrire une valeur qui ne change pas pendant l’exécution (constante littérale, macro et `const`), montre le piège de la substitution textuelle des macros et présente les commentaires.
 
 | Écriture | Mécanisme | Conséquence |
 |---|---|---|
@@ -795,25 +1049,102 @@ Le préprocesseur intervient avant l’analyse des expressions C. Il remplace le
 int resultat = NOMBRE * NOMBRE;
 ```
 
-Après substitution, la déclaration devient `int resultat = 2 + 3 * 2 + 3;`. Le produit central vaut 6 et la somme vaut 11. Avec `#define NOMBRE (2 + 3)`, le produit devient `(2 + 3) * (2 + 3)` et donne 25. Un point-virgule placé à la fin de la macro ferait lui aussi partie du remplacement.
+Après substitution, la déclaration devient :
 
-Pour une valeur locale dont le type importe, `const` fournit généralement une déclaration plus lisible. Une macro reste utile lorsque le préprocesseur lui-même doit connaître la valeur. En C17, un objet `const int` n’est pas en général une expression constante entière au sens de la norme.
+```c
+int resultat = 2 + 3 * 2 + 3;
+```
 
-**Commentaires.** Les caractères `//` introduisent un commentaire qui s’étend jusqu’à la fin de la ligne, tandis que `/* ... */` délimite un commentaire pouvant couvrir plusieurs lignes. Les commentaires sont retirés avant la compilation proprement dite : ils disparaissent du fichier produit par `gcc -E`. Ils documentent donc le code sans en modifier le comportement.
+Le produit central vaut 6 et la somme vaut 11 plutôt que $5^2 = 25$. Avec `#define NOMBRE (2 + 3)`, le produit devient `(2 + 3) * (2 + 3)` et donne la valeur attendue de 25. **Pour éviter ce piège, il est coutume d'utiliser librement les parenthèses avec la directive `#define`.**
+
+> [!WARNING]
+> Une directive ne se termine pas par un point-virgule. Placé à la fin de la macro (`#define NOMBRE 2 + 3;`), il ferait lui aussi partie du remplacement et mènerait à une erreur de compilation :
+>
+> ```c
+> int resultat = 2 + 3; * 2 + 3;;
+> ```
+
+Pour une valeur locale dont le type importe, `const` fournit généralement une déclaration **plus lisible**. Une macro reste utile lorsque le préprocesseur lui-même doit connaître la valeur.
+
+**Commentaires.** Les caractères `//` introduisent un commentaire qui s’étend jusqu’à la fin de la ligne, tandis que `/* ... */` délimite un commentaire pouvant couvrir plusieurs lignes. Les commentaires sont retirés par le préprocesseur. **Ils documentent donc le code sans en modifier le comportement.**
 
 <a id="fonctions"></a>
 
-## 6. Fonctions et modules
+## 6. Introduction aux fonctions et aux modules
 
-Une **fonction** regroupe des instructions sous un nom. Elle reçoit des valeurs en entrée et peut retourner un résultat. Un **module** regroupe des fonctions apparentées dans deux fichiers : un **en-tête** (`.h`), qui annonce ce que le module offre, et un **fichier source** (`.c`), qui l’implémente. Cette section présente le contrat d’une fonction, un exemple complet réparti en trois fichiers et le déroulement d’un appel.
+Une **fonction** regroupe des instructions sous un nom. Elle reçoit des valeurs en entrée et peut retourner un résultat. Un **module** regroupe des fonctions apparentées dans deux fichiers : 
+
+1. Un **en-tête** (`.h`), qui annonce ce que le module offre.
+
+2. Un **fichier source** (`.c`), qui l’implémente. 
+
+Cette section présente le contrat d’une fonction, la transmission des arguments et la valeur de retour, puis un exemple complet réparti en trois fichiers qui réunit ces notions.
 
 ### 6.1 Le contrat d’une fonction
 
-Le **prototype** `int carre(int nombre);` annonce une fonction qui reçoit un `int` et retourne un `int`. La **définition** précise comment obtenir ce résultat. L’**appel** `carre(5)` demande une évaluation pour une valeur particulière.
+Le **contrat** d’une fonction est l’entente entre la fonction et le code qui l’appelle : *si l’appelant fournit des entrées valides, la fonction garantit le résultat annoncé*. Comme un contrat entre deux personnes, il permet à chacun de compter sur l’autre en faisant **abstraction** de son fonctionnement interne.
 
-Le prototype laisse une question ouverte. Pour quelles entrées le résultat est-il représentable ? Sur une machine où `INT_MAX` vaut 2 147 483 647, la fonction ci-dessous accepte les entiers de −46 340 à 46 340. Cette condition à respecter avant l’appel s’appelle une **précondition**.
+Trois éléments du code se rattachent à ce contrat :
 
-### 6.2 Exemple complet en trois fichiers
+| Élément | Exemple | Rôle |
+|---|---|---|
+| **Prototype** | `int carre(int nombre);` | Énonce la partie du contrat que le compilateur peut vérifier : le nom, le type des entrées et le type du résultat. |
+| **Définition** | `int carre(int nombre) { return nombre * nombre; }` | Respecte le contrat : elle précise *comment* le résultat est obtenu. |
+| **Appel** | `carre(5)` | Utilise le contrat : il fournit une entrée et reçoit le résultat. |
+
+**Le prototype ne dit pas tout.** Il indique qu’un `int` entre et qu’un `int` sort, mais pas pour quelles entrées le résultat est valide. Sur une machine où `INT_MAX` vaut 2 147 483 647, le carré ne tient dans un `int` que pour les entiers de −46 340 à 46 340 puisque $\sqrt{2147483647} \approx 46340$. Cette condition, que l’appelant doit respecter avant l’appel, s’appelle une **précondition**, car le compilateur ne peut pas la vérifier.
+
+### 6.2 Arguments, paramètres et passage par valeur
+
+L’**argument** est l’expression fournie par l’appelant. Le **paramètre** est la variable locale qui reçoit la valeur correspondante. Le C transmet les arguments **par valeur** : la fonction reçoit une **copie** de la valeur de l’argument, rangée dans son paramètre, et non la variable de l’appelant elle-même. Dans `carre(x)`, modifier le paramètre `nombre` ne change donc pas la variable `x` de l’appelant.
+
+Le prototype guide aussi les conversions. Avec `carre(2.5)`, le paramètre reçoit 2 et le retour vaut 4. Écrire `double r = carre(2.5);` donne 4,0. Pour calculer 6,25, il faut que le paramètre accepte la fraction et que le type de retour permette de la conserver. Il faut donc modifier l’interface, la définition, le stockage du résultat et son affichage.
+
+En C17, `int lire(void);` déclare explicitement une fonction sans paramètre. La déclaration `int lire();` ne précise pas les paramètres. **Utilisez toujours la première lorsque la fonction ne reçoit rien.**
+
+### 6.3 Valeur de retour
+
+Le type écrit devant le nom de la fonction est le **type de retour**. L’instruction `return expression;` termine immédiatement la fonction et transmet la valeur de l’expression à l’appelant, **après conversion dans le type de retour**. À l’appel, cette valeur remplace l’expression `carre(5)` : dans `int resultat = carre(5) + 1;`, `resultat` vaut 26. Une fonction de type `void` ne renvoie aucune valeur.
+
+La fonction `main` obéit aux mêmes règles. Son appelant est le système d’exploitation, et la valeur qu’elle renvoie devient le **code de sortie** du programme. Par convention, 0 signifie que l’exécution a réussi et toute autre valeur signale un échec. L’en-tête `<stdlib.h>` définit deux macros plus lisibles : `EXIT_SUCCESS` (0) et `EXIT_FAILURE`. Ce code n’est pas affiché ; il sert au programme qui a lancé l’exécutable, par exemple un script ou l’outil de compilation. On peut le consulter immédiatement après l’exécution avec `$LASTEXITCODE` dans PowerShell ou `echo $?` sur Linux.
+
+Les fonctions de la bibliothèque standard renvoient aussi une valeur qui fait partie de leur contrat. **Par exemple, `scanf` renvoie le nombre de valeurs lues et stockées avec succès.** Comparer ce nombre au nombre attendu permet de détecter une saisie invalide et de terminer le programme avec un code d’échec :
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    double tension_v = 0.0;
+    printf("Saisissez une tension en volts : ");
+
+    // scanf renvoie 1 si une valeur a été lue et stockée dans tension_v
+    if (scanf("%lf", &tension_v) != 1)
+    {
+        printf("Saisie invalide.\n");
+        return EXIT_FAILURE;
+    }
+
+    printf("Tension : %.2f V\n", tension_v);
+    return EXIT_SUCCESS;
+}
+```
+
+Voici un exemple d'échec sur Windows (PowerShell) :
+
+```
+PS> .\tension.exe
+Saisissez une tension en volts : abc
+Saisie invalide.
+PS> $LASTEXITCODE
+1
+```
+
+### 6.4 Exemple complet
+
+> [!NOTE]
+> L’exemple qui suit ne contient pas de commentaires afin de faciliter la lecture.
 
 **`calcul.h`** — L’interface indique ce que les autres fichiers peuvent appeler.
 
@@ -821,15 +1152,20 @@ Le prototype laisse une question ouverte. Pour quelles entrées le résultat est
 #ifndef CALCUL_H
 #define CALCUL_H
 
-/* Precondition : le carre de nombre doit tenir dans un int. */
 int carre(int nombre);
 
 #endif
 ```
 
-Lors de la première inclusion, `CALCUL_H` n’est pas encore défini. Le préprocesseur définit ce nom et conserve le prototype. Si le même en-tête revient au cours du prétraitement du même fichier source, la garde permet de sauter ce bloc.
+Ces trois directives (`#`) forment une **garde d’inclusion** (_include guard_) :
 
-**`calcul.c`** — L’implémentation contient le corps de la fonction.
+- `#ifndef CALCUL_H` (*if not defined*) conserve le texte qui suit jusqu’au `#endif` correspondant, seulement si la macro `CALCUL_H` n’est pas encore définie. Sinon, le préprocesseur saute tout ce bloc.
+- `#define CALCUL_H` définit la macro, sans valeur. Elle sert uniquement de marqueur.
+- `#endif` termine le bloc conditionnel.
+
+Lors de la première inclusion, `CALCUL_H` n’est pas encore défini. Le préprocesseur le définit et conserve le prototype. Si le même en-tête est inclus une seconde fois dans le même fichier source, directement ou par l’intermédiaire d’un autre en-tête, le bloc est sauté. La garde évite ainsi les déclarations en double. **Par convention, le nom de la macro reprend celui du fichier en majuscules : `calcul.h` → `CALCUL_H`.**
+
+**`calcul.c`** — L'implémentation contient le corps de la fonction, c'est-à-dire **la logique qui produit le résultat**.
 
 ```c
 #include "calcul.h"
@@ -840,7 +1176,7 @@ int carre(int nombre)
 }
 ```
 
-Inclure son propre en-tête permet au compilateur de comparer la définition au prototype. Si l’un annonce `int` et l’autre `double` pour le même paramètre, le compilateur peut signaler la contradiction.
+**Inclure son propre en-tête permet au compilateur de comparer la définition au prototype.** Si l’un annonce `int` et l’autre `double` pour le même paramètre, le compilateur peut signaler la contradiction.
 
 **`main.c`** — Le programme utilise le module et la bibliothèque standard.
 
@@ -857,14 +1193,6 @@ int main(void)
     return 0;
 }
 ```
-
-### 6.3 Arguments, paramètres et passage par valeur
-
-L’**argument** est l’expression fournie par l’appelant. Le **paramètre** est la variable locale qui reçoit la valeur correspondante. Le C transmet les arguments **par valeur**. Dans `carre(x)`, modifier le paramètre `nombre` ne change donc pas la variable `x` de l’appelant.
-
-Le prototype guide aussi les conversions. Avec `carre(2.5)`, le paramètre reçoit 2 et le retour vaut 4. Écrire `double r = carre(2.5);` donne 4,0. Pour calculer 6,25, il faut que le paramètre accepte la fraction et que le type de retour permette de la conserver. Il faut donc modifier l’interface, la définition, le stockage du résultat et son affichage.
-
-En C17, `int lire(void);` déclare explicitement une fonction sans paramètre. La déclaration `int lire();` ne précise pas les paramètres. Préférez la première lorsque la fonction ne reçoit rien.
 
 <a id="compilation"></a>
 
@@ -921,120 +1249,3 @@ Quand vous lancez le programme, le système d’exploitation charge l’exécuta
 | Une tension intermédiaire vaut toujours zéro. | Examinez le type de chaque opérande avant la division. |
 
 Dans VS Code, `tasks.json` peut préciser la commande de construction et `launch.json` le programme que le débogueur doit lancer. Si la tâche compile seulement le fichier actif, le module `calcul.c` risque de manquer. Consultez la commande réellement affichée dans le terminal.
-
-### 7.4 Utilisation du débogueur
-
-Un point d’arrêt interrompt généralement le programme **avant** l’exécution de la ligne indiquée. Si cette ligne initialise `resultat`, attendez de l’avoir franchie avant d’interpréter sa valeur.
-
-| Action | Question à laquelle elle répond |
-|---|---|
-| Entrer dans la fonction (*Step Into*) | Quelle valeur reçoit le paramètre de `carre` ? |
-| Exécuter la ligne sans entrer dans l’appel (*Step Over*) | Quelle valeur obtient l’appelant une fois la ligne terminée ? |
-| Sortir de la fonction (*Step Out*) | Où le programme reprend-il après le retour ? |
-| Examiner la pile des appels (*Call Stack*) | Quelle fonction a appelé celle où je me trouve ? |
-
-<a id="exercices"></a>
-
-## 8. Exercices de compréhension
-
-Ces exercices mobilisent les notions des sections 1 à 7.
-
-Pour chaque exercice, écrivez une prédiction et justifiez-la avant de consulter le corrigé. Les exemples supposent des octets de huit bits et des `int` de 32 bits en complément à deux.
-
-### 8.1 Lire la mémoire
-
-Un octet contient `11110110`. Calculez sa valeur si on l’interprète comme un `unsigned char`, puis comme un `signed char`. Quelle information manque si l’on connaît uniquement les bits ?
-
-### 8.2 Retrouver la fraction perdue
-
-Déterminez les valeurs de `a`, `b` et `c`. Pour chaque ligne, donnez le type de l’opération de division.
-
-```c
-double a = (5 + 8) / 2;
-double b = (double)((5 + 8) / 2);
-double c = (5 + 8) / 2.0;
-```
-
-### 8.3 Choisir des données de test
-
-Un capteur renvoie une lecture de 0 à 1 023 pour une tension comprise entre 0 et 5 V. Un programme utilise `double volts = lecture / 1023 * 5.0;` avec une lecture de type `int`. Proposez trois lectures qui permettent de vérifier les deux bornes et de révéler l’erreur. Corrigez le calcul.
-
-### 8.4 Prévoir un dépassement
-
-Le carré de 46 341 tient-il dans un `int` de 32 bits ? Proposez une expression sûre pour calculer ce carré et le format de sortie correspondant.
-
-### 8.5 Distinguer substitution et calcul
-
-```c
-#define PAS 1 + 2
-int distance = 4 * PAS;
-```
-
-Quelle valeur obtient-on ? Donnez deux corrections, une avec une macro et l’autre avec une variable qualifiée `const`.
-
-### 8.6 Raisonner sur un appel
-
-Avec la fonction `carre` de la section 6, que valent `x` et `y` après les lignes suivantes ? Expliquez chaque conversion.
-
-```c
-double x = -3.8;
-double y = carre(x);
-```
-
-### 8.7 Localiser une erreur de construction
-
-Le fichier `main.c` inclut `calcul.h`. La commande `gcc -c main.c -o main.o` réussit. La commande `gcc main.o -o programme` échoue en mentionnant `carre`. Pourquoi la première commande a-t-elle réussi ? Donnez les commandes manquantes pour obtenir l’exécutable.
-
-### 8.8 Concevoir une fonction moyenne
-
-Écrivez une fonction `double moyenne(int a, int b)` qui donne 6,5 pour 5 et 8. Elle doit également fonctionner pour deux arguments égaux à `INT_MAX` sur les postes du cours. Expliquez pourquoi remplacer uniquement `2` par `2.0` peut être insuffisant.
-
----
-
-<a id="corrige"></a>
-
-## Corrigé raisonné
-
-**8.1** La somme des poids donne 128 + 64 + 32 + 16 + 4 + 2 = **246**. En complément à deux, le poids de gauche devient −128. On obtient **−10**, soit 246 − 256. Il faut connaître le type et la convention de représentation.
-
-**8.2** `a` et `b` valent **6,0**. Dans les deux expressions, la division a le type `int`. La conversion explicite de `b` arrive après la division. Pour `c`, le diviseur a le type `double`. La division produit **6,5**.
-
-**8.3** Les lectures 0 et 1 023 donnent bien 0 et 5 V, même avec la formule fautive. À 512, le quotient entier donne zéro. Le calcul corrigé `5.0 * lecture / 1023` donne environ **2,5024 V**. Un test au milieu de l’intervalle distingue les deux formules.
-
-**8.4** 46 341² = **2 147 488 281**, soit 4 634 de plus que `INT_MAX`. Écrivez `long long r = 46341LL * 46341;` puis `printf("%lld\n", r);`. Le suffixe `LL` élargit le calcul avant la multiplication.
-
-**8.5** `4 * 1 + 2` vaut **6**. Avec `#define PAS (1 + 2)`, on obtient 12. L’autre solution consiste à déclarer `const int pas = 1 + 2;` puis à écrire `int distance = 4 * pas;`.
-
-**8.6** `x` conserve sa valeur initiale, approximativement −3,8. Le paramètre entier reçoit −3 par troncature vers zéro. La fonction retourne l’entier 9, que l’initialisation de `y` convertit en **9,0**.
-
-**8.7** Le prototype suffit pour compiler l’appel. Il reste à produire le fichier objet contenant la définition, puis à l’inclure dans la liaison.
-
-```bash
-gcc -std=c17 -c calcul.c -o calcul.o
-gcc main.o calcul.o -o programme
-```
-
-**8.8** Dans `(a + b) / 2.0`, l’addition de deux `int` peut déborder avant la division. Convertir un opérande avant l’addition suffit ici.
-
-```c
-double moyenne(int a, int b)
-{
-    return ((double)a + b) / 2.0;
-}
-```
-
-Sur les postes du cours, un `double` au format binaire64 représente exactement les entiers de 32 bits et toutes les sommes possibles de deux de ces entiers. La fonction donne donc aussi 2 147 483 647,0 pour deux arguments égaux à `INT_MAX`.
-
-## Repères dans la norme C17
-
-Pour approfondir une règle précise, ces numéros renvoient à **ISO/IEC 9899:2018**.
-
-| Sujet | Sections |
-|---|---|
-| Démarrage et fin d’un programme hébergé | 5.1.2.2 |
-| Portée, durée de vie, types et représentations | 6.2.1, 6.2.4 à 6.2.6 |
-| Conversions arithmétiques | 6.3.1 |
-| Identificateurs, mots-clés et noms réservés | 6.4.1, 6.4.2 et 7.1.3 |
-| Appels, `sizeof`, conversions explicites et opérations multiplicatives | 6.5.2.2, 6.5.3.4, 6.5.4 et 6.5.5 |
-| Déclarations, définitions de fonctions et prétraitement | 6.7, 6.9.1 et 6.10 |
-| Sorties formatées | 7.21.6.1 et 7.21.6.3 |
