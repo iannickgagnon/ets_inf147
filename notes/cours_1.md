@@ -1098,13 +1098,19 @@ Trois éléments du code se rattachent à ce contrat :
 
 L’**argument** est l’expression fournie par l’appelant. Le **paramètre** est la variable locale qui reçoit la valeur correspondante. Le C transmet les arguments **par valeur** : la fonction reçoit une **copie** de la valeur de l’argument, rangée dans son paramètre, et non la variable de l’appelant elle-même. Dans `carre(x)`, modifier le paramètre `nombre` ne change donc pas la variable `x` de l’appelant.
 
-Le prototype guide aussi les conversions. Avec `carre(2.5)`, le paramètre reçoit 2 et le retour vaut 4. Écrire `double r = carre(2.5);` donne 4,0. Pour calculer 6,25, il faut que le paramètre accepte la fraction et que le type de retour permette de la conserver. Il faut donc modifier l’interface, la définition, le stockage du résultat et son affichage.
+> [!WARNING]
+> Le prototype impose deux conversions automatiques, effectuées sans erreur ni avertissement avec `-Wall -Wextra` :
+>
+> 1. **Chaque argument est converti dans le type du paramètre.** Avec `carre(2.5)`, le paramètre `nombre` de type `int` reçoit 2 : la partie fractionnaire est perdue.
+> 2. **La valeur du `return` est convertie dans le type de retour.** Avec `int moitie(int n) { return n / 2.0; }`, le calcul de `moitie(5)` donne 2,5, mais la fonction renvoie 2.
+>
+> Ranger le résultat dans un `double` ne récupère rien : `double r = carre(2.5);` donne 4,0 et non 6,25. Pour conserver la fraction, il faut changer le type du paramètre et le type de retour dans le prototype et la définition. L’option `-Wconversion` de gcc signale ces conversions avec perte.
 
 En C17, `int lire(void);` déclare explicitement une fonction sans paramètre. La déclaration `int lire();` ne précise pas les paramètres. **Utilisez toujours la première lorsque la fonction ne reçoit rien.**
 
 ### 6.3 Valeur de retour
 
-Le type écrit devant le nom de la fonction est le **type de retour**. L’instruction `return expression;` termine immédiatement la fonction et transmet la valeur de l’expression à l’appelant, **après conversion dans le type de retour**. À l’appel, cette valeur remplace l’expression `carre(5)` : dans `int resultat = carre(5) + 1;`, `resultat` vaut 26. Une fonction de type `void` ne renvoie aucune valeur.
+Le type écrit devant le nom de la fonction est le **type de retour**. L’instruction `return expression;` termine immédiatement la fonction et transmet la valeur de l’expression à l’appelant, **après conversion dans le type de retour** (voir l’avertissement de la section 6.2). À l’appel, cette valeur remplace l’expression `carre(5)` : dans `int resultat = carre(5) + 1;`, `resultat` vaut 26. Une fonction de type `void` ne renvoie aucune valeur.
 
 La fonction `main` obéit aux mêmes règles. Son appelant est le système d’exploitation, et la valeur qu’elle renvoie devient le **code de sortie** du programme. Par convention, 0 signifie que l’exécution a réussi et toute autre valeur signale un échec. L’en-tête `<stdlib.h>` définit deux macros plus lisibles : `EXIT_SUCCESS` (0) et `EXIT_FAILURE`. Ce code n’est pas affiché ; il sert au programme qui a lancé l’exécutable, par exemple un script ou l’outil de compilation. On peut le consulter immédiatement après l’exécution avec `$LASTEXITCODE` dans PowerShell ou `echo $?` sur Linux.
 
